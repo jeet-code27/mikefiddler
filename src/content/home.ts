@@ -1,0 +1,186 @@
+// Homepage content. Sources:
+// - "Mike Fiddler Website Content, Offers and SEO Pack" (Biz Box Story, Nov 25, 2026)
+// - Client cleanup notes (Nov 2026): ETD title, discipline message, $479 / $149 pricing, 2026/2027 dates
+// - Testimonials and video titles verified against mikefiddler.com on Nov 26, 2026
+// Keep every price and number here so a change happens in one place.
+
+export const site = {
+  name: "Mike Fiddler Training & Coaching",
+  phone: "(860) 638-9816",
+  phoneHref: "tel:+18606389816",
+  email: "mike@mikefiddler.com",
+  location: "Middletown, Connecticut",
+  consultUrl: "https://calendly.com/mikefiddlercoaching/one-on-one-coaching",
+  year: 2026,
+};
+
+// `lead` is shown as-is before the counting number; `to` animates up from 0.
+export const proof = [
+  { lead: "19 to ", to: 92, suffix: "", label: "closings in two years", who: "Frank Mellace, Century 21 Rauh & Johns" },
+  { lead: "", to: 4, suffix: "x", label: "business growth", who: "Chris Valianti, RE/MAX Preferred, NJ" },
+  { lead: "$", to: 15, suffix: "M", label: "closed volume in 2014", who: "Nick Christopher, Century 21 Rauh & Johns, NJ" },
+  { lead: "", to: 86, suffix: "+", label: "free training videos", who: "From the Friday call and coaching sessions" },
+];
+
+export const disciplineSteps = [
+  "A one-page plan",
+  "Real appointments, every week",
+  "Scripts said out loud",
+  "A weekly check-in",
+  "The top of your office",
+];
+
+export const learn = [
+  {
+    title: "Leads you don't pay for",
+    body: "Build a referral base from the people you already know, plus a system for FSBOs and expired listings. My students learn how to add an extra two leads a week without a portal bill.",
+  },
+  {
+    title: "A listing presentation that wins",
+    body: "A 15-minute presentation that answers the seller's real question: why you? Spoiler: it isn't your years of experience.",
+  },
+  {
+    title: "Deals that close on time",
+    body: "Offers that get accepted in multiple-offer markets, and the traps that make sales fall apart before closing. Getting an offer is the easy part. Closing on time takes a professional.",
+  },
+];
+
+export const testimonials = {
+  featured: {
+    quote:
+      "I went from closing 19 deals to 44 the next year to 92 the year after and have been averaging about 80 closings a year since.",
+    name: "Frank Mellace",
+    org: "REALTOR, Century 21 Rauh & Johns",
+    since: "Coached by Mike since 2014",
+  },
+  more: [
+    {
+      quote: "Mike has helped me increase my real estate business 4 fold in the past few years.",
+      name: "Chris Valianti",
+      org: "RE/MAX Preferred, NJ",
+    },
+    {
+      quote:
+        "From the time I met Mike as a brand new agent in 2008 until closing 15 Million in 2014, he's always been there to help.",
+      name: "Nick Christopher",
+      org: "REALTOR, Century 21 Rauh & Johns, NJ",
+    },
+    {
+      quote:
+        "A few years ago I shared a very personal goal with my Coach, Mike Fiddler, and I am thrilled to announce I hit it.",
+      name: "Lee Gosney",
+      org: "Hit her goal and retired",
+    },
+    {
+      quote: "Mike Fiddler has been guiding me since 2006 and my business has flourished.",
+      name: "Ray Malcolm",
+      org: "Cornerstone Homes Plus",
+    },
+  ],
+};
+
+export type Program = {
+  name: string;
+  detail: string;
+  price: string;
+  priceNote?: string;
+  bestFor: string;
+  points: string[];
+  cta: string;
+  href: string;
+  highlight?: boolean;
+  badge?: string;
+};
+
+export const programs: Program[] = [
+  {
+    name: "Experience the Difference",
+    detail: "9 sessions: eight one-hour weekly sessions plus a follow-up",
+    price: "$749",
+    priceNote: "or $275 a month",
+    bestFor: "Agents who want a reset and a plan",
+    points: [
+      "Find sellers who want to list with you and price their home to sell",
+      "Turn leads into appointments that end in more closings",
+      "Know what to say, how to say it, and how to handle any objection",
+      "Every session recorded on Zoom",
+    ],
+    cta: "Reserve my seat",
+    href: site.consultUrl,
+  },
+  {
+    name: "Group Coaching",
+    detail: "5 to 10 agents, weekly on Zoom for 45 to 60 minutes",
+    price: "$149",
+    priceNote: "a month",
+    bestFor: "Agents who want weekly accountability",
+    highlight: true,
+    badge: "Most popular",
+    points: [
+      "Scripts and techniques top producers use right now",
+      "Your personal business plan",
+      "Mike's accountability tracker",
+    ],
+    cta: "Book a free consult",
+    href: site.consultUrl,
+  },
+  {
+    name: "One-on-One Coaching",
+    detail: "Weekly video calls that fit your schedule",
+    price: "$479",
+    priceNote: "a month",
+    bestFor: "Producing agents ready to scale",
+    points: [
+      "Mike's 15-minute listing presentation, built for you",
+      "Language that shows you're worth a full commission",
+      "A referral network and a network that sells your listings faster",
+      "Mike's accountability tracker",
+    ],
+    cta: "Book a free consult",
+    href: site.consultUrl,
+  },
+];
+
+export const videos = {
+  discipline: { id: "12E5N0yYIyE", title: "Discipline" },
+  // From the old mikefiddler.com/why-mike page; poster is the still that page used.
+  whyMike: { id: "sJbkT-c5fno", title: "Best Kept Secret in Real Estate", poster: "/images/mike-video-poster.webp" },
+  harper: [
+    { id: "nHLkIEqwbUc", part: 1 },
+    { id: "TW-5sOpxEhA", part: 2 },
+    { id: "rc7ZDcZdsSU", part: 3 },
+    { id: "DNIuGTkjJQQ", part: 4 },
+    { id: "ULSeX3qzuxo", part: 5 },
+  ],
+  training: [
+    { id: "lxDmVgXN9vs", title: "Prospecting with a Purpose" },
+    { id: "4hqm6MRmVAU", title: "How to Host Your Appreciation Party to Increase Referrals" },
+    { id: "gVwGumVTJg0", title: "How to Use a Buyer Broker Agreement to Increase Your Business" },
+    { id: "IhGABUsC2QI", title: "Make These 3 Changes and Start Making More Money" },
+    { id: "hBzMCWEsVvg", title: "3 Tips to Stay Ahead of a Shifting Market" },
+    { id: "tYrOk4H4rOg", title: "3 Tips to Use and Overcome Failures" },
+  ],
+};
+
+export const faqs = [
+  {
+    q: "What does a real estate coach do?",
+    a: "A real estate coach helps agents set a business plan, practise scripts and listing presentations, and stay accountable each week so they book more appointments and close more deals.",
+  },
+  {
+    q: "How much does coaching with Mike Fiddler cost?",
+    a: "Group coaching is $149 a month and one-on-one coaching is $479 a month. Experience the Difference is $749 for all 9 sessions, or $275 a month.",
+  },
+  {
+    q: "Can I get listings without buying leads?",
+    a: "Yes. Most of Mike's students build listings from their sphere, referrals, FSBOs and expired listings, using scripts and a daily plan rather than paid lead portals.",
+  },
+  {
+    q: "Is the Friday call really free?",
+    a: "Yes. It runs every Friday at 9 AM Eastern on Zoom, and there is no sales pitch. Bring a question about your business.",
+  },
+  {
+    q: "Do I need to be in Connecticut?",
+    a: "No. All coaching runs on Zoom, and Mike coaches agents in several states, from New Jersey to Washington.",
+  },
+];

@@ -1,26 +1,281 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * Mike Fiddler v3 (Nov 26, 2026), built to the taste-skill (service kind) and Emil Kowalski's
+ * design-engineering rules: flat light grounds, one brand band (teal), real photographs of Mike,
+ * a hero entrance once, two dealt moments (discipline stairs, quote highlight), quiet hover layer.
+ */
+@theme {
+  --color-ink: #0b1b2b;
+  --color-ink-soft: #33475b;
+  --color-slate: #45525f; /* 7.3:1 on cloud */
+  --color-teal: #009bc1;
+  /* Logo teal for fills and graphics; teal-deep (7.2:1 with white) wherever text sits on or in teal. */
+  --color-teal-deep: #005f78;
+  --color-teal-tint: #e3f5fa;
+  --color-gold: #e8b54a;
+  --color-gold-deep: #c8952c;
+  --color-cloud: #f8f4ee; /* page ground, warm cream (client pick) */
+  --color-night: #0c2431; /* hero ground */
+  --color-mist: #c9d7de; /* body text on night, 11:1 */
+  --color-paper: #ffffff;
+
+  --font-display: var(--font-anton), "Arial Narrow", sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+
+  --shadow-soft: 0 1px 2px rgb(11 27 43 / 0.04), 0 6px 20px -8px rgb(11 27 43 / 0.1);
+  --shadow-lift: 0 2px 4px rgb(11 27 43 / 0.05), 0 18px 40px -14px rgb(0 122 153 / 0.28);
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 110px;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-cloud);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.display {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  line-height: 0.98;
+  letter-spacing: 0.01em;
+  font-weight: 400;
+  text-wrap: balance;
+}
+
+/* Grid children may shrink below their content, so nothing pushes the page sideways on a phone. */
+.wrap.grid > *,
+.wrap > .grid > * {
+  min-width: 0;
+}
+
+/* One content edge for every section. */
+.wrap {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+@media (min-width: 640px) {
+  .wrap {
+    padding-inline: 1.5rem;
+  }
+}
+
+@layer components {
+  /* ---------- Buttons: one pair (solid gold, quiet ghost) + teal for the header ---------- */
+  .btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 3.25rem;
+    border-radius: 9999px;
+    padding: 0.9rem 1.7rem;
+    font-weight: 600;
+    font-size: 1rem;
+    line-height: 1.2;
+    transition:
+      transform 160ms var(--ease-out),
+      box-shadow 200ms ease,
+      background-color 200ms ease,
+      color 200ms ease;
+    user-select: none;
+  }
+  .btn:active {
+    transform: scale(0.97);
+  }
+  .btn .btn-icon {
+    transition: transform 200ms var(--ease-out);
+  }
+
+  .btn-gold {
+    background: var(--color-gold);
+    color: var(--color-ink);
+    box-shadow: 0 8px 22px -10px rgb(200 149 44 / 0.9);
+  }
+  .btn-ghost {
+    background: white;
+    color: var(--color-ink);
+    box-shadow: inset 0 0 0 1.5px rgb(11 27 43 / 0.14);
+  }
+  .btn-teal {
+    background: var(--color-teal);
+    color: white;
+  }
+  .btn-white {
+    background: white;
+    color: var(--color-teal-deep);
+  }
+  /* Ghost button for dark grounds. */
+  .btn-line {
+    background: rgb(255 255 255 / 0.06);
+    color: white;
+    box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.35);
+  }
+
+  .chip,
+  .list-row {
+    transition:
+      background-color 200ms ease,
+      color 200ms ease,
+      transform 160ms var(--ease-out);
+  }
+  .chip:active,
+  .list-row:active {
+    transform: scale(0.98);
+  }
+
+  /* Linked cards lift 2px; photos zoom inside their frame. */
+  .card-link {
+    transition:
+      transform 220ms var(--ease-out),
+      box-shadow 220ms ease;
+  }
+  .zoom-media {
+    transition: transform 600ms var(--ease-out);
+  }
+  /* Centred with Tailwind's translate property, so hover only touches scale and never the offset. */
+  .play-btn {
+    transition: scale 200ms var(--ease-out);
+  }
+
+  /* Underline that draws from the left. */
+  .draw-link {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 2px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 250ms var(--ease-out);
+    padding-bottom: 2px;
+  }
+}
+
+/* Hover only where a real pointer exists, so taps on phones don't stick. */
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover {
+    transform: translateY(-2px);
+  }
+  .btn:hover .btn-icon {
+    transform: translateX(3px);
+  }
+  .btn:active {
+    transform: translateY(0) scale(0.97);
+  }
+  .btn-gold:hover {
+    background: #efc261;
+    box-shadow: 0 14px 28px -12px rgb(200 149 44 / 0.95);
+  }
+  .btn-ghost:hover {
+    box-shadow:
+      inset 0 0 0 1.5px var(--color-teal),
+      var(--shadow-soft);
+    color: var(--color-teal-deep);
+  }
+  .btn-teal:hover {
+    background: var(--color-teal-deep);
+  }
+  .btn-line:hover {
+    background: rgb(255 255 255 / 0.12);
+    box-shadow: inset 0 0 0 1.5px var(--color-gold);
+  }
+  .btn-white:hover {
+    background: var(--color-gold);
+    color: var(--color-ink);
+  }
+  .chip:hover {
+    background: var(--color-teal-tint);
+    color: var(--color-teal-deep);
+  }
+  .chip[aria-pressed="true"]:hover {
+    background: var(--color-teal-deep);
+    color: white;
+  }
+  .list-row:hover {
+    background: var(--color-teal-tint);
+  }
+  .card-link:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lift);
+  }
+  .group:hover .zoom-media,
+  .zoom-frame:hover .zoom-media {
+    transform: scale(1.03);
+  }
+  .group:hover .play-btn {
+    scale: 1.08;
+  }
+  .draw-link:hover {
+    background-size: 100% 2px;
+  }
+}
+
+/*
+ * The hero's one entrance, in CSS so it also plays (and ends visible) without JavaScript.
+ * --d sets each part's delay; delays are short and non-uniform.
+ */
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+    filter: blur(6px);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+.enter {
+  animation: enter 700ms var(--ease-out) both;
+  animation-delay: var(--d, 0ms);
+}
+.enter-word {
+  display: inline-block;
+  animation: enter 650ms var(--ease-out) both;
+  animation-delay: var(--d, 0ms);
+}
+
+/* The live dot: a static mark, no endless pulse. */
+.live-dot {
+  box-shadow: 0 0 0 4px rgb(0 155 193 / 0.18);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-teal-deep);
+  outline-offset: 3px;
+}
+/* Controls that fill a clipped frame draw their ring inside it, so it is never cut off. */
+.focus-inset:focus-visible {
+  outline: 4px solid var(--color-gold);
+  outline-offset: -4px;
+}
+
+/* Reduced motion: keep fades and colour, drop movement. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .enter,
+  .enter-word {
+    animation: fade-in 400ms ease both;
+  }
+  .btn,
+  .card-link,
+  .zoom-media,
+  .play-btn,
+  .chip,
+  .list-row {
+    transition-property: background-color, color, box-shadow, opacity;
+  }
 }
