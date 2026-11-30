@@ -258,9 +258,18 @@ function Programs() {
                 >
                   <div className={`px-6 pb-4 pt-6 ${dark ? "" : "bg-teal text-white"}`}>
                     <h3 className="display text-[1.9rem] sm:text-3xl">{p.name}</h3>
+                    {p.status ? (
+                      <p className="mt-2 inline-flex items-center gap-2 rounded-full bg-white/20 px-3 py-1 text-sm font-semibold">
+                        <span className="h-2 w-2 rounded-full bg-gold" aria-hidden="true" />
+                        {p.status}
+                      </p>
+                    ) : null}
                   </div>
                   <div className="flex flex-1 flex-col px-6 pb-6 sm:px-8">
-                    <p className={`mt-4 text-[15px] ${dark ? "text-mist" : "text-slate"}`}>{p.detail}</p>
+                    {p.audience ? (
+                      <p className={`mt-4 text-[15px] font-semibold ${dark ? "text-white" : "text-teal-deep"}`}>{p.audience}</p>
+                    ) : null}
+                    <p className={`${p.audience ? "mt-1" : "mt-4"} text-[15px] ${dark ? "text-mist" : "text-slate"}`}>{p.detail}</p>
                     <p className="mt-3 flex flex-wrap items-baseline justify-center gap-x-2">
                       <span className="display text-5xl">{p.price}</span>
                       {p.priceNote ? <span className={`font-medium ${dark ? "text-mist" : "text-slate"}`}>{p.priceNote}</span> : null}
@@ -274,7 +283,11 @@ function Programs() {
                         </li>
                       ))}
                     </ul>
-                    <a href={p.href} target="_blank" rel="noopener noreferrer" className="btn btn-gold mt-6 w-full">
+                    <a
+                      href={p.href}
+                      {...(p.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                      className="btn btn-gold mt-6 w-full"
+                    >
                       {p.cta} <Arrow />
                     </a>
                   </div>

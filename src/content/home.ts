@@ -1,6 +1,7 @@
 // Homepage content. Sources:
 // - "Mike Fiddler Website Content, Offers and SEO Pack" (Biz Box Story, Nov 25, 2026)
 // - Client cleanup notes (Nov 2026): ETD title, discipline message, $479 / $149 pricing, 2026/2027 dates
+// - Client edits (Nov 30, 2026): skills wording, program order, One-on-One most popular, ETD for brokers, $749 or 3 x $275
 // - Testimonials and video titles verified against mikefiddler.com on Nov 26, 2026
 // Keep every price and number here so a change happens in one place.
 
@@ -36,12 +37,12 @@ export const learn = [
     body: "Build a referral base from the people you already know, plus a system for FSBOs and expired listings. My students learn how to add an extra two leads a week without a portal bill.",
   },
   {
-    title: "A listing presentation that wins",
-    body: "A 15-minute presentation that answers the seller's real question: why you? Spoiler: it isn't your years of experience.",
+    title: "A 15-minute listing presentation with a 90% success rate",
+    body: "A presentation that answers the seller's real question: why you? Spoiler: it isn't your years of experience.",
   },
   {
-    title: "Deals that close on time",
-    body: "Offers that get accepted in multiple-offer markets, and the traps that make sales fall apart before closing. Getting an offer is the easy part. Closing on time takes a professional.",
+    title: "A business plan based on systems, not hope",
+    body: "Most agents \"hope\" their plan works. Mike will build a personal business plan with you that includes systems that actually help you close more business.",
   },
 ];
 
@@ -82,6 +83,10 @@ export const testimonials = {
 export type Program = {
   name: string;
   detail: string;
+  /** Who the program is for, shown above the detail line. */
+  audience?: string;
+  /** Short status line, e.g. "Classes forming soon". */
+  status?: string;
   price: string;
   priceNote?: string;
   bestFor: string;
@@ -92,30 +97,14 @@ export type Program = {
   badge?: string;
 };
 
+// Order and "Most popular" set by the client (Nov 30, 2026): Group left, One-on-One in the middle.
 export const programs: Program[] = [
   {
-    name: "Experience the Difference",
-    detail: "9 sessions: eight one-hour weekly sessions plus a follow-up",
-    price: "$749",
-    priceNote: "or $275 a month",
-    bestFor: "Agents who want a reset and a plan",
-    points: [
-      "Find sellers who want to list with you and price their home to sell",
-      "Turn leads into appointments that end in more closings",
-      "Know what to say, how to say it, and how to handle any objection",
-      "Every session recorded on Zoom",
-    ],
-    cta: "Reserve my seat",
-    href: site.consultUrl,
-  },
-  {
     name: "Group Coaching",
-    detail: "5 to 10 agents, weekly on Zoom for 45 to 60 minutes",
+    detail: "5 to 10 agents, for agents getting started or re-started. Weekly on Zoom for 45 to 60 minutes",
     price: "$149",
     priceNote: "a month",
     bestFor: "Agents who want weekly accountability",
-    highlight: true,
-    badge: "Most popular",
     points: [
       "Scripts and techniques top producers use right now",
       "Your personal business plan",
@@ -130,6 +119,8 @@ export const programs: Program[] = [
     price: "$479",
     priceNote: "a month",
     bestFor: "Producing agents ready to scale",
+    highlight: true,
+    badge: "Most popular",
     points: [
       "Mike's 15-minute listing presentation, built for you",
       "Language that shows you're worth a full commission",
@@ -138,6 +129,23 @@ export const programs: Program[] = [
     ],
     cta: "Book a free consult",
     href: site.consultUrl,
+  },
+  {
+    name: "Experience the Difference",
+    audience: "For Broker/Owners who'd like to get more of their agents trained",
+    detail: "9 sessions: eight one-hour weekly sessions plus a follow-up",
+    status: "Classes forming soon",
+    price: "$749",
+    priceNote: "or 3 monthly payments of $275",
+    bestFor: "Brokers who want their agents trained",
+    points: [
+      "Find sellers who want to list with you and price their home to sell",
+      "Turn leads into appointments that end in more closings",
+      "Know what to say, how to say it, and how to handle any objection",
+      "Every session recorded on Zoom",
+    ],
+    cta: "Contact Mike for details",
+    href: `mailto:${site.email}?subject=${encodeURIComponent("Experience the Difference classes")}`,
   },
 ];
 
@@ -169,7 +177,7 @@ export const faqs = [
   },
   {
     q: "How much does coaching with Mike Fiddler cost?",
-    a: "Group coaching is $149 a month and one-on-one coaching is $479 a month. Experience the Difference is $749 for all 9 sessions, or $275 a month.",
+    a: "Group coaching is $149 a month and one-on-one coaching is $479 a month. Experience the Difference is $749 for all 9 sessions, or 3 monthly payments of $275.",
   },
   {
     q: "Can I get listings without buying leads?",
