@@ -10,7 +10,7 @@ import { LiteYouTube } from "@/components/LiteYouTube";
 import { VideoHub } from "@/components/VideoHub";
 import { DisciplineStairs, FaqList, QuoteHighlight, TiltCard } from "@/components/motion";
 import { Arrow, Check, Footer, Header, PlanBand, SkillList, initials, nightGlow } from "@/components/site";
-import { disciplineSteps, faqs, programs, proof, site, testimonials, videos } from "@/content/home";
+import { disciplineSteps, faqs, lindsey, programs, proof, site, videos } from "@/content/home";
 
 /* ---------------------------------------------------------------- Hero */
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
@@ -51,9 +51,10 @@ function Hero() {
 
           <div className="enter" style={d(450)}>
             <p className="mt-7 max-w-xl text-lg leading-relaxed text-mist">
-              Real estate coaching for agents from Mike Fiddler. I started with less than six months of experience and no
-              savings, and a few simple systems took me into the top 10 of a company with more than 2,000 agents. Now I teach
-              those systems to agents who are tired of buying leads that never close.
+              With less than 6 months of real estate experience and no money in the bank, Mike knew he had to make some
+              changes. He implemented some simple, yet powerful systems. The next year he became one of the Top 10 agents in a
+              company of over 2000. Now he coaches others how to implement those real estate systems to earn what they want to
+              earn.
             </p>
           </div>
 
@@ -133,7 +134,6 @@ function Discipline() {
 
 /* ---------------------------------------------------------------- Results (moment 2) */
 function Results() {
-  const { featured } = testimonials;
   return (
     <section id="results" aria-labelledby="results-h" className="py-20 lg:py-28">
       <div className="wrap">
@@ -164,23 +164,27 @@ function Results() {
         </dl>
 
         <figure className="mt-16 max-w-5xl">
-          <QuoteHighlight text={`“${featured.quote}”`} />
+          <QuoteHighlight text={`“${lindsey.quote}”`} />
           <figcaption className="mt-8 flex items-center gap-4">
             <span className="flex h-14 w-14 items-center justify-center rounded-full bg-teal-deep text-lg font-bold text-white">
-              {initials(featured.name)}
+              {initials(lindsey.name)}
             </span>
             <span>
-              <span className="block text-lg font-semibold">{featured.name}</span>
-              <span className="text-slate">
-                {featured.org}. {featured.since}.
-              </span>
+              <span className="block text-lg font-semibold">{lindsey.name}</span>
+              <span className="text-slate">{lindsey.org}</span>
             </span>
           </figcaption>
         </figure>
 
-        <Link href="/why-mike#stories" className="btn btn-ghost mt-12">
-          Read more stories from agents <Arrow />
-        </Link>
+        <p className="mt-10 max-w-2xl text-lg text-ink-soft">{lindsey.teaser}</p>
+        <div className="mt-5 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
+          <Link href="/why-mike#lindsey" className="btn btn-gold">
+            Read Lindsey&apos;s full story <Arrow />
+          </Link>
+          <Link href="/why-mike#stories" className="btn btn-ghost">
+            More stories from agents
+          </Link>
+        </div>
         <p className="mt-8 text-xs text-slate">
           Results described are from individual clients and are not typical or guaranteed. Your results depend on your effort,
           market, experience and other factors.

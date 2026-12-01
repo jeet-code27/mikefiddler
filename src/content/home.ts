@@ -46,15 +46,30 @@ export const learn = [
   },
 ];
 
+// Lindsey's words are from the doc Mike sent on Dec 1, 2026 (lindsey.docx). Keep them verbatim.
+export const lindsey = {
+  name: "Lindsey S Emanuel",
+  org: "Lindsey Sarah Group",
+  // The first three lines of her doc: two for the quote, the third leads to the full story.
+  quote:
+    "In February of 2020 I was a part time real estate agent, a part time waitress, a single mom with 2 daughters, and made roughly $30,000 a year. I had never heard of Mike Fiddler. This year, I’ll make almost $300,000 as a full time real estate agent.",
+  teaser: "Learn how finding Mike Fiddler online, interviewing him, and hiring him changed my life.",
+  story: [
+    "Hiring Mike Fiddler was the best thing I could have done for my real estate business. Looking back at it now, I can also say it was the best thing I could have done for my daughters and myself. Of course I can also say it made me very nervous. Let me explain.",
+    "One of the first things Mike and I worked on was my business plan. It included some simple, yet powerful systems to help me grow…and quickly. We also worked on building networks to help me find people who needed my services. Once I could see the results, I became a little less nervous.",
+    "One of my goals was to build a home for me and my daughters. We closed and moved in this year! As the market becomes tougher, my business keeps growing.",
+    "If you’re serious about growing your business so you can enjoy your life, contact Mike today. Don’t wait. Set up an interview and hear what he can do for you. Mike is not the guy to just tell you that what you’re doing is fine (even though you know it’s not). He’s the guy who will build a plan with you to help you reach your true goals. He’s the guy who will challenge you to be the best you can be. He’s the guy with a plan to help you raise your standards.",
+  ],
+};
+
 export const testimonials = {
-  featured: {
-    quote:
-      "I went from closing 19 deals to 44 the next year to 92 the year after and have been averaging about 80 closings a year since.",
-    name: "Frank Mellace",
-    org: "REALTOR, Century 21 Rauh & Johns",
-    since: "Coached by Mike since 2014",
-  },
   more: [
+    {
+      quote:
+        "I went from closing 19 deals to 44 the next year to 92 the year after and have been averaging about 80 closings a year since.",
+      name: "Frank Mellace",
+      org: "REALTOR, Century 21 Rauh & Johns",
+    },
     {
       quote: "Mike has helped me increase my real estate business 4 fold in the past few years.",
       name: "Chris Valianti",

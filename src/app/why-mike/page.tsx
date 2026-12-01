@@ -8,7 +8,7 @@ import Link from "next/link";
 import { LiteYouTube } from "@/components/LiteYouTube";
 import { TiltCard } from "@/components/motion";
 import { Arrow, Footer, Header, PlanBand, SkillList, initials, nightGlow } from "@/components/site";
-import { site, testimonials, videos } from "@/content/home";
+import { lindsey, site, testimonials, videos } from "@/content/home";
 
 export const metadata: Metadata = {
   title: "Why Mike Fiddler | Real Estate Coach for Agents",
@@ -66,8 +66,7 @@ function Story() {
           </h2>
           <div className="mt-7 space-y-5 text-lg leading-relaxed text-ink-soft">
             <p>
-              When I got my license I had less than six months of experience and no cushion, so I stopped doing what everyone
-              else in the office did.
+              With less than 6 months in the business and no savings, Mike knew he had to make some changes.
             </p>
             <p>
               I talked to the people who already knew me, called the FSBOs nobody else wanted to call, and walked into every
@@ -124,36 +123,58 @@ function Skills() {
   );
 }
 
-function Stories() {
-  const all = [testimonials.featured, ...testimonials.more];
+/** Lindsey's testimonial in full, in her words. The home page quotes its first lines and links here. */
+function LindseyStory() {
   return (
-    <section id="stories" aria-labelledby="stories-h" className="pb-20 lg:pb-28">
+    <section id="lindsey" aria-labelledby="lindsey-h" className="scroll-mt-24 pb-20 lg:pb-28">
+      <div className="wrap">
+        <article className="rounded-[2.5rem] bg-night p-8 text-white sm:p-12 lg:p-16" style={nightGlow("100% 0%", "0% 100%")}>
+          <h2 id="lindsey-h" className="display max-w-3xl text-[2.4rem] sm:text-6xl">
+            From $30,000 to almost $300,000: Lindsey&apos;s story
+          </h2>
+          <div className="mt-10 grid gap-10 lg:grid-cols-12">
+            <blockquote className="text-2xl font-semibold leading-snug sm:text-3xl lg:col-span-5">
+              &ldquo;{lindsey.quote}&rdquo;
+            </blockquote>
+            <div className="space-y-5 text-lg leading-relaxed text-mist lg:col-span-7">
+              {lindsey.story.map((p) => (
+                <p key={p.slice(0, 24)}>{p}</p>
+              ))}
+            </div>
+          </div>
+          <footer className="mt-10 flex items-center gap-4 border-t border-white/15 pt-8">
+            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-gold text-lg font-bold text-ink">
+              {initials(lindsey.name)}
+            </span>
+            <span>
+              <span className="block text-lg font-semibold">{lindsey.name}</span>
+              <span className="text-mist">{lindsey.org}</span>
+            </span>
+          </footer>
+        </article>
+      </div>
+    </section>
+  );
+}
+
+function Stories() {
+  return (
+    <section id="stories" aria-labelledby="stories-h" className="scroll-mt-24 pb-20 lg:pb-28">
       <div className="wrap">
         <h2 id="stories-h" className="display max-w-3xl text-[2.6rem] sm:text-6xl">
-          Stories from agents Mike coaches
+          More stories from agents Mike coaches
         </h2>
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {all.map((t, i) => (
-            <figure
-              key={t.name}
-              className={`flex flex-col rounded-3xl p-7 sm:p-8 ${
-                i === 0 ? "bg-night text-white sm:col-span-2 lg:row-span-2 lg:col-span-1" : "bg-white shadow-[var(--shadow-soft)]"
-              }`}
-            >
-              <blockquote className={`flex-1 leading-relaxed ${i === 0 ? "text-2xl font-semibold sm:text-3xl" : "text-ink-soft"}`}>
-                &ldquo;{t.quote}&rdquo;
-              </blockquote>
+          {testimonials.more.map((t) => (
+            <figure key={t.name} className="flex flex-col rounded-3xl bg-white p-7 shadow-[var(--shadow-soft)] sm:p-8">
+              <blockquote className="flex-1 leading-relaxed text-ink-soft">&ldquo;{t.quote}&rdquo;</blockquote>
               <figcaption className="mt-6 flex items-center gap-3">
-                <span
-                  className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full font-semibold ${
-                    i === 0 ? "bg-gold text-ink" : "bg-teal-tint text-teal-deep"
-                  }`}
-                >
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-teal-tint font-semibold text-teal-deep">
                   {initials(t.name)}
                 </span>
                 <span>
                   <span className="block font-semibold">{t.name}</span>
-                  <span className={`block text-sm ${i === 0 ? "text-mist" : "text-slate"}`}>{t.org}</span>
+                  <span className="block text-sm text-slate">{t.org}</span>
                 </span>
               </figcaption>
             </figure>
@@ -196,6 +217,7 @@ export default function WhyMike() {
         <PageHero />
         <Story />
         <Skills />
+        <LindseyStory />
         <Stories />
         <NextStep />
         <PlanBand />
