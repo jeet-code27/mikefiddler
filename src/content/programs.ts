@@ -45,11 +45,11 @@ export const programPages: Record<string, ProgramPageData> = {
     h1: "Weekly coaching with agents who are working as hard as you",
     lead: "Group Coaching is 5 to 10 agents on Zoom every week for 45 to 60 minutes. You review your numbers, practise scripts, solve the deal that's stuck, and keep each other honest.",
     image: {
-      src: "/images/friday-meeting.webp",
-      alt: "Mike Fiddler coaching a small group of real estate agents on a Zoom call",
-      width: 1672,
-      height: 941,
-      position: "50% 30%",
+      src: "/images/group-coaching.webp",
+      alt: "Mike Fiddler leading a small-group coaching session with real estate agents around a conference table",
+      width: 1200,
+      height: 896,
+      position: "50% 35%",
     },
     facts: [
       { label: "Group size", value: "5 to 10 agents" },
@@ -151,11 +151,11 @@ export const programPages: Record<string, ProgramPageData> = {
     h1: "Eight weeks to a listing business you can run on one page",
     lead: "Experience the Difference is eight one-hour weekly sessions plus a follow-up, in a group small enough that Mike knows every agent's numbers by week two.",
     image: {
-      src: "/images/group-session.webp",
-      alt: "A small group of real estate agents in a training session",
-      width: 1400,
-      height: 919,
-      position: "50% 40%",
+      src: "/images/experience-the-difference.webp",
+      alt: "Mike Fiddler leading an interactive real estate training workshop with a small group of agents",
+      width: 1200,
+      height: 896,
+      position: "50% 35%",
     },
     facts: [
       { label: "Sessions", value: "9 in total" },
