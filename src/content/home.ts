@@ -141,6 +141,8 @@ export const programs: Program[] = [
       "Language that shows you're worth a full commission",
       "A referral network and a network that sells your listings faster",
       "Mike's accountability tracker",
+      "Your personal business plan for 2027",
+      "And much, much more",
     ],
     cta: "Book a free consult",
     href: site.consultUrl,
