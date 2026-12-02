@@ -6,14 +6,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { FaqList, TiltCard } from "@/components/motion";
-import {
-  Arrow,
-  Footer,
-  Header,
-  PlanBand,
-  ProgramCards,
-  nightGlow,
-} from "@/components/site";
+import { Arrow, Footer, PlanBand, ProgramCards, nightGlow } from "@/components/site";
 import {
   compareRows,
   fitGuide,
@@ -352,11 +345,6 @@ const jsonLd = {
 export default function CoachingPrograms() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-      <Header />
       <main id="main">
         <PageHero />
         <Cards />
@@ -366,6 +354,8 @@ export default function CoachingPrograms() {
         <PlanBand />
       </main>
       <Footer />
+      {/* JSON-LD last: Next.js decides whether to scroll to top from the first element, and a script has no box. */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </>
   );
 }

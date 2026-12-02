@@ -7,7 +7,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { FaqList, StickyBookBar, Timeline, TiltCard } from "@/components/motion";
-import { Arrow, Check, Footer, Header, PlanBand, nightGlow } from "@/components/site";
+import { Arrow, Check, Footer, PlanBand, nightGlow } from "@/components/site";
 import { programs } from "@/content/home";
 import type { ProgramPageData } from "@/content/programs";
 
@@ -331,8 +331,6 @@ export function ProgramPage({ d }: { d: ProgramPageData }) {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <Header />
       <main id="main">
         <Hero d={d} />
         <Facts d={d} />
@@ -365,6 +363,8 @@ export function ProgramPage({ d }: { d: ProgramPageData }) {
       </main>
       <Footer />
       <StickyBookBar price={p.price} note={p.priceNote} label={p.cta} href={p.href} />
+      {/* JSON-LD last: Next.js decides whether to scroll to top from the first element, and a script has no box. */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </>
   );
 }

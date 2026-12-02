@@ -7,7 +7,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { LiteYouTube } from "@/components/LiteYouTube";
 import { TiltCard } from "@/components/motion";
-import { Arrow, Footer, Header, PlanBand, SkillList, initials, nightGlow } from "@/components/site";
+import { Arrow, Footer, PlanBand, SkillList, initials, nightGlow } from "@/components/site";
 import { lindsey, site, testimonials, videos } from "@/content/home";
 
 export const metadata: Metadata = {
@@ -212,7 +212,6 @@ function NextStep() {
 export default function WhyMike() {
   return (
     <>
-      <Header />
       <main id="main">
         <PageHero />
         <Story />

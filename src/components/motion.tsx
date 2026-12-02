@@ -430,3 +430,105 @@ export function StickyBookBar({
     </AnimatePresence>
   );
 }
+
+/* ------------------------------------------------------------------ Friday call countdown */
+
+const NY = "America/New_York";
+
+/** Minutes east of UTC for New York at a given instant (e.g. -300 in winter). */
+function nyOffset(at: Date) {
+  const tz = new Intl.DateTimeFormat("en-US", { timeZone: NY, timeZoneName: "shortOffset" })
+    .formatToParts(at)
+    .find((p) => p.type === "timeZoneName")?.value;
+  const m = tz?.match(/GMT([+-])(\d{1,2})(?::(\d{2}))?/);
+  if (!m) return 0;
+  return (m[1] === "-" ? -1 : 1) * (Number(m[2]) * 60 + Number(m[3] ?? 0));
+}
+
+/** The next Friday 9:00 AM New York time, and whether a call is running right now (9:00 to 9:45). */
+function nextFridayCall(now: Date) {
+  const parts = Object.fromEntries(
+    new Intl.DateTimeFormat("en-US", {
+      timeZone: NY,
+      weekday: "short",
+      year: "numeric",
+      month: "numeric",
+      day: "numeric",
+      hour: "numeric",
+      minute: "numeric",
+      hourCycle: "h23",
+    })
+      .formatToParts(now)
+      .map((p) => [p.type, p.value]),
+  );
+  const dow = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(parts.weekday);
+  const mins = Number(parts.hour) * 60 + Number(parts.minute);
+  const live = dow === 5 && mins >= 540 && mins < 585;
+  let ahead = (5 - dow + 7) % 7;
+  if (ahead === 0 && mins >= 540) ahead = 7;
+  const wall = Date.UTC(Number(parts.year), Number(parts.month) - 1, Number(parts.day) + ahead, 9, 0);
+  const target = new Date(wall - nyOffset(new Date(wall)) * 60_000);
+  return { target, live };
+}
+
+/**
+ * Ticks down to the next Friday call. Renders a quiet placeholder on the server and fills in on the client,
+ * so the markup never disagrees between the two.
+ */
+export function FridayCountdown() {
+  const [now, setNow] = useState<Date | null>(null);
+  useEffect(() => {
+    const tick = () => setNow(new Date());
+    const first = setTimeout(tick, 0);
+    const t = setInterval(tick, 1000);
+    return () => {
+      clearTimeout(first);
+      clearInterval(t);
+    };
+  }, []);
+
+  if (!now) {
+    return <p className="text-lg font-semibold">Every Friday, 9:00 AM Eastern</p>;
+  }
+
+  const { target, live } = nextFridayCall(now);
+  const dateLabel = new Intl.DateTimeFormat("en-US", { timeZone: NY, weekday: "long", month: "long", day: "numeric" }).format(target);
+
+  if (live) {
+    return (
+      <p className="flex items-center gap-3 text-lg font-semibold">
+        <span className="relative flex h-3 w-3" aria-hidden="true">
+          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-teal opacity-60" />
+          <span className="relative inline-flex h-3 w-3 rounded-full bg-teal" />
+        </span>
+        The call is on right now
+      </p>
+    );
+  }
+
+  const left = Math.max(0, target.getTime() - now.getTime());
+  const units = [
+    { label: "days", value: Math.floor(left / 86_400_000) },
+    { label: "hours", value: Math.floor(left / 3_600_000) % 24 },
+    { label: "min", value: Math.floor(left / 60_000) % 60 },
+    { label: "sec", value: Math.floor(left / 1000) % 60 },
+  ];
+
+  return (
+    <div>
+      <p className="text-sm font-semibold text-slate">Next call: {dateLabel}, 9:00 AM ET</p>
+      {/* Screen readers get one sentence instead of a number changing every second. */}
+      <p className="sr-only">
+        The next call is {dateLabel} at 9 AM Eastern.
+      </p>
+      <dl aria-hidden="true" className="mt-3 grid grid-cols-4 gap-2">
+        {units.map((u) => (
+          <div key={u.label} className="flex flex-col-reverse rounded-2xl bg-cloud px-1 py-3 text-center">
+            <dt className="mt-1 text-xs font-medium text-slate">{u.label}</dt>
+            <dd className="display text-3xl tabular-nums leading-none sm:text-4xl">{String(u.value).padStart(2, "0")}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  );
+}

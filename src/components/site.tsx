@@ -11,7 +11,7 @@ export const nav = [
   { href: "/coaching-programs", label: "Programs" },
   { href: "/#results", label: "Results" },
   { href: "/#media", label: "Videos" },
-  { href: "/#friday", label: "Friday call" },
+  { href: "/friday-call", label: "Friday call" },
 ];
 
 export const Arrow = () => (

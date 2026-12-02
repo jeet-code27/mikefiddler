@@ -9,7 +9,7 @@ import { LeadForm } from "@/components/LeadForm";
 import { LiteYouTube } from "@/components/LiteYouTube";
 import { VideoHub } from "@/components/VideoHub";
 import { DisciplineStairs, FaqList, QuoteHighlight, TiltCard } from "@/components/motion";
-import { Arrow, Footer, Header, PlanBand, ProgramCards, SkillList, initials, nightGlow } from "@/components/site";
+import { Arrow, Footer, PlanBand, ProgramCards, SkillList, initials, nightGlow } from "@/components/site";
 import { disciplineSteps, faqs, lindsey, proof, site, videos } from "@/content/home";
 
 /* ---------------------------------------------------------------- Hero */
@@ -289,6 +289,9 @@ function FridayCall() {
                 A free call on Zoom for agents who want one useful idea to use that day. Recent topics include how to build a
                 listing business in 30 days and how to list expireds. Bring your coffee and your toughest question.
               </p>
+              <Link href="/friday-call" className="draw-link mt-5 inline-block font-semibold text-teal-deep">
+                How the Friday call works
+              </Link>
             </div>
             <div className="lg:pt-2">
               <LeadForm
@@ -381,7 +384,6 @@ const jsonLd = {
 export default function Home() {
   return (
     <>
-      <Header />
       <main id="main">
         <Hero />
         <Discipline />

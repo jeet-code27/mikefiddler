@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Anton, Inter } from "next/font/google";
 import { MotionProvider } from "@/components/motion";
+import { Header } from "@/components/site";
 import "./globals.css";
 
 const anton = Anton({
@@ -36,9 +37,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${anton.variable} ${inter.variable}`}>
+    // data-scroll-behavior lets Next.js switch smooth scrolling off during page changes, so links open at the top.
+    <html lang="en" data-scroll-behavior="smooth" className={`${anton.variable} ${inter.variable}`}>
       <body>
-        <MotionProvider>{children}</MotionProvider>
+        <MotionProvider>
+          {/* The header lives here, outside each page, on purpose: it is position:fixed, and Next.js skips its
+              scroll-to-top when a page's first box is already on screen. Inside a page it made links open mid-page. */}
+          <Header />
+          {children}
+        </MotionProvider>
       </body>
     </html>
   );
