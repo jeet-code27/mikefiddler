@@ -31,7 +31,7 @@ function PageHero() {
             businesses and win listing appointments, with the same daily systems that took him to the top of his company.
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-            <Link href="/#programs" className="btn btn-gold">
+            <Link href="/coaching-programs" className="btn btn-gold">
               See programs and prices <Arrow />
             </Link>
             <a href={site.consultUrl} target="_blank" rel="noopener noreferrer" className="btn btn-line">
@@ -200,7 +200,7 @@ function NextStep() {
             </h2>
             <p className="mt-3 text-lg text-ink-soft">Group coaching from $149 a month. Every price is on the page.</p>
           </div>
-          <Link href="/#programs" className="btn btn-gold shrink-0">
+          <Link href="/coaching-programs" className="btn btn-gold shrink-0">
               See programs and prices <Arrow />
             </Link>
         </div>

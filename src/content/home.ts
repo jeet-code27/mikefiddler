@@ -209,3 +209,64 @@ export const faqs = [
     a: "No. All coaching runs on Zoom, and Mike coaches agents in several states, from New Jersey to Washington.",
   },
 ];
+
+// /coaching-programs. Rows follow the program order above (Group, One-on-One, ETD). Prices are the client's (Nov 30, 2026),
+// not the content pack's suggested ladder, which Mike has not approved.
+export const compareRows: { label: string; values: [string, string, string] }[] = [
+  {
+    label: "Best for",
+    values: ["Agents getting started or re-started", "Producing agents ready to scale", "Broker/Owners who want more of their agents trained"],
+  },
+  { label: "Format", values: ["5 to 10 agents, weekly on Zoom", "Weekly one-on-one video calls", "9 sessions: eight weekly plus a follow-up"] },
+  { label: "Session length", values: ["45 to 60 minutes", "Fits your schedule", "One hour each"] },
+  {
+    label: "Includes",
+    values: [
+      "Scripts and techniques, your personal business plan, accountability tracker",
+      "15-minute listing presentation, referral network, 2027 business plan, accountability tracker",
+      "Motivated sellers, lead-to-appointment, objections, recorded sessions",
+    ],
+  },
+  { label: "Price", values: ["$149 a month", "$479 a month", "$749, or 3 monthly payments of $275"] },
+];
+
+export const fitGuide = [
+  {
+    who: "You're new, or starting over",
+    pick: "Group Coaching",
+    why: "A weekly room of 5 to 10 agents, a plan, and someone checking your numbers. The lowest price to get started.",
+  },
+  {
+    who: "You're producing and want to scale",
+    pick: "One-on-One Coaching",
+    why: "Mike builds your listing presentation and your 2027 business plan with you, on calls that fit your week.",
+  },
+  {
+    who: "You run an office",
+    pick: "Experience the Difference",
+    why: "Nine sessions that train your agents in the same systems, so more of your team lists and closes.",
+  },
+];
+
+export const programFaqs = [
+  {
+    q: "How much does a real estate coach cost?",
+    a: "With Mike, group coaching is $149 a month, one-on-one coaching is $479 a month, and Experience the Difference is $749, or 3 monthly payments of $275. Every price is on this page.",
+  },
+  {
+    q: "Is real estate coaching worth it?",
+    a: "It's worth it if you'll do the work. Coaching gives you a plan, scripts and someone checking your numbers each week, which is usually what separates agents who stall from agents who grow.",
+  },
+  {
+    q: "Can new agents join?",
+    a: "Yes. Group Coaching is built for agents getting started or re-started. Mike started with less than 6 months in the business himself.",
+  },
+  {
+    q: "Do I need to be in Connecticut?",
+    a: "No. All coaching runs on Zoom, and Mike coaches agents in several states.",
+  },
+  {
+    q: "Which program should I pick?",
+    a: "Book a free 30-minute consult. Mike will ask about your last 12 months and your goal, and tell you honestly which program makes sense, or whether you need one at all.",
+  },
+];

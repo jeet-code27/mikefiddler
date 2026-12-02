@@ -1,0 +1,220 @@
+/*
+ * Programs hub: every program and price on one page, a "which one fits" guide, a side-by-side table and the
+ * programs FAQ. Same system as the other pages: night hero, cream ground, teal plan band.
+ */
+import type { Metadata } from "next";
+import Link from "next/link";
+import { FaqList } from "@/components/motion";
+import { Arrow, Footer, Header, PlanBand, ProgramCards, nightGlow } from "@/components/site";
+import { compareRows, fitGuide, programFaqs, programs, site } from "@/content/home";
+
+export const metadata: Metadata = {
+  title: "Real Estate Coaching Programs and Prices | Mike Fiddler",
+  description:
+    "Compare Mike Fiddler's real estate coaching: group coaching at $149 a month, one-on-one coaching at $479 a month, and Experience the Difference for brokers. Every price listed.",
+  alternates: { canonical: "/coaching-programs" },
+};
+
+function PageHero() {
+  return (
+    <section
+      className="relative -mt-16 overflow-hidden rounded-b-[2.5rem] bg-night pb-16 pt-32 text-white sm:-mt-[72px] sm:rounded-b-[3.5rem] lg:pb-20 lg:pt-40"
+      style={nightGlow()}
+    >
+      <div className="wrap">
+        <nav aria-label="Breadcrumb" className="enter text-sm text-mist">
+          <Link href="/" className="draw-link">
+            Home
+          </Link>
+          <span aria-hidden="true" className="mx-2">
+            /
+          </span>
+          <span aria-current="page" className="text-white">
+            Coaching programs
+          </span>
+        </nav>
+        <h1 className="enter display mt-6 max-w-4xl text-[3rem] sm:text-7xl lg:text-[5rem]">
+          Real estate coaching programs, with prices on the page
+        </h1>
+        <p className="enter mt-7 max-w-2xl text-lg leading-relaxed text-mist" style={{ "--d": "100ms" } as React.CSSProperties}>
+          Most coaches make you book a call to find out what they charge. Here&apos;s everything, up front: three programs, what
+          each one includes, and what it costs.
+        </p>
+        <div className="enter mt-9 flex flex-col gap-3 sm:flex-row" style={{ "--d": "180ms" } as React.CSSProperties}>
+          <a href={site.consultUrl} target="_blank" rel="noopener noreferrer" className="btn btn-gold">
+            Book a free consult <Arrow />
+          </a>
+          <a href="#compare" className="btn btn-line">
+            Compare side by side
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Cards() {
+  return (
+    <section aria-label="Programs and prices" className="py-16 lg:py-20">
+      <div className="wrap">
+        <ProgramCards />
+      </div>
+    </section>
+  );
+}
+
+function FitGuide() {
+  return (
+    <section aria-labelledby="fit-h" className="pb-20 lg:pb-28">
+      <div className="wrap">
+        <h2 id="fit-h" className="display max-w-3xl text-[2.6rem] sm:text-6xl">
+          Which program fits you?
+        </h2>
+        <ul className="mt-10 grid gap-4 lg:grid-cols-3">
+          {fitGuide.map((f) => (
+            <li key={f.pick} className="flex flex-col rounded-[2rem] bg-white p-7 shadow-[var(--shadow-soft)] sm:p-8">
+              <p className="text-lg font-semibold text-slate">{f.who}</p>
+              <p className="display mt-3 text-3xl text-teal-deep">{f.pick}</p>
+              <p className="mt-4 flex-1 leading-relaxed text-ink-soft">{f.why}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+function Compare() {
+  const names = programs.map((p) => p.name);
+  return (
+    <section id="compare" aria-labelledby="compare-h" className="scroll-mt-24 pb-20 lg:pb-28">
+      <div className="wrap">
+        <h2 id="compare-h" className="display max-w-3xl text-[2.6rem] sm:text-6xl">
+          Side by side
+        </h2>
+
+        {/* Desktop: one table. The middle column is the "Most popular" program, so it carries the dark ground. */}
+        <div className="mt-10 hidden overflow-hidden rounded-[2rem] bg-white shadow-[var(--shadow-soft)] lg:block">
+          <table className="w-full table-fixed text-left">
+            <caption className="sr-only">Mike Fiddler coaching programs compared</caption>
+            <thead>
+              <tr>
+                <td className="w-[19%] p-6" />
+                {names.map((n, i) => (
+                  <th key={n} scope="col" className={`p-6 display text-2xl ${i === 1 ? "bg-night text-white" : "bg-teal text-white"}`}>
+                    {n}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {compareRows.map((r) => (
+                <tr key={r.label} className="border-t border-ink/10">
+                  <th scope="row" className="p-6 align-top font-semibold text-slate">
+                    {r.label}
+                  </th>
+                  {r.values.map((v, i) => (
+                    <td
+                      key={i}
+                      className={`p-6 align-top leading-relaxed ${i === 1 ? "bg-night/[0.04]" : ""} ${
+                        r.label === "Price" ? "font-semibold text-ink" : "text-ink-soft"
+                      }`}
+                    >
+                      {v}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        {/* Phones and tablets: one card per program, so nothing scrolls sideways. */}
+        <div className="mt-10 grid gap-4 md:grid-cols-2 lg:hidden">
+          {names.map((n, i) => (
+            <article key={n} className="overflow-hidden rounded-[2rem] bg-white shadow-[var(--shadow-soft)]">
+              <h3 className={`display px-6 py-4 text-2xl text-white ${i === 1 ? "bg-night" : "bg-teal"}`}>{n}</h3>
+              <dl className="divide-y divide-ink/10 px-6">
+                {compareRows.map((r) => (
+                  <div key={r.label} className="py-4">
+                    <dt className="text-sm font-semibold text-slate">{r.label}</dt>
+                    <dd className={`mt-1 leading-relaxed ${r.label === "Price" ? "font-semibold text-ink" : "text-ink-soft"}`}>
+                      {r.values[i]}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Faq() {
+  return (
+    <section aria-labelledby="pfaq-h" className="pb-20 lg:pb-28">
+      <div className="wrap grid gap-10 lg:grid-cols-12">
+        <div className="lg:col-span-4">
+          <h2 id="pfaq-h" className="display text-[2.6rem] sm:text-6xl">
+            Questions about the programs
+          </h2>
+          <p className="mt-5 text-lg text-ink-soft">
+            Still not sure?{" "}
+            <a href={site.consultUrl} target="_blank" rel="noopener noreferrer" className="draw-link font-semibold text-teal-deep">
+              Book a free 30-minute consult
+            </a>
+          </p>
+        </div>
+        <div className="lg:col-span-8">
+          <FaqList items={programFaqs} />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const toNumber = (price: string) => price.replace(/[^0-9.]/g, "");
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: "https://mikefiddler.com/" },
+        { "@type": "ListItem", position: 2, name: "Coaching programs", item: "https://mikefiddler.com/coaching-programs" },
+      ],
+    },
+    ...programs.map((p) => ({
+      "@type": "Service",
+      name: p.name,
+      description: p.detail,
+      provider: { "@id": "https://mikefiddler.com/#org" },
+      offers: { "@type": "Offer", price: toNumber(p.price), priceCurrency: "USD" },
+    })),
+    {
+      "@type": "FAQPage",
+      mainEntity: programFaqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+    },
+  ],
+};
+
+export default function CoachingPrograms() {
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <Header />
+      <main id="main">
+        <PageHero />
+        <Cards />
+        <FitGuide />
+        <Compare />
+        <Faq />
+        <PlanBand />
+      </main>
+      <Footer />
+    </>
+  );
+}

@@ -9,8 +9,8 @@ import { LeadForm } from "@/components/LeadForm";
 import { LiteYouTube } from "@/components/LiteYouTube";
 import { VideoHub } from "@/components/VideoHub";
 import { DisciplineStairs, FaqList, QuoteHighlight, TiltCard } from "@/components/motion";
-import { Arrow, Check, Footer, Header, PlanBand, SkillList, initials, nightGlow } from "@/components/site";
-import { disciplineSteps, faqs, lindsey, programs, proof, site, videos } from "@/content/home";
+import { Arrow, Footer, Header, PlanBand, ProgramCards, SkillList, initials, nightGlow } from "@/components/site";
+import { disciplineSteps, faqs, lindsey, proof, site, videos } from "@/content/home";
 
 /* ---------------------------------------------------------------- Hero */
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
@@ -245,61 +245,7 @@ function Programs() {
           </p>
         </div>
 
-        <div className="mt-10 grid items-stretch gap-8 lg:grid-cols-3 lg:gap-5">
-          {programs.map((p) => {
-            const dark = p.highlight;
-            return (
-              <TiltCard key={p.name} max={5} className="rounded-[2rem]">
-                {p.badge ? (
-                  <span className="absolute -top-4 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-full bg-gold px-5 py-1.5 text-sm font-bold uppercase tracking-wide text-ink shadow-[0_8px_18px_-8px_rgb(200_149_44/0.9)]">
-                    {p.badge}
-                  </span>
-                ) : null}
-                <article
-                  className={`flex h-full flex-col overflow-hidden rounded-[2rem] text-center ${
-                    dark ? "bg-night text-white shadow-[0_30px_60px_-24px_rgb(12_36_49/0.7)]" : "bg-white shadow-[var(--shadow-soft)]"
-                  }`}
-                >
-                  <div className={`px-6 pb-4 pt-6 ${dark ? "" : "bg-teal text-white"}`}>
-                    <h3 className="display text-[1.9rem] sm:text-3xl">{p.name}</h3>
-                    {p.status ? (
-                      <p className="mt-2 inline-flex items-center gap-2 rounded-full bg-white/20 px-3 py-1 text-sm font-semibold">
-                        <span className="h-2 w-2 rounded-full bg-gold" aria-hidden="true" />
-                        {p.status}
-                      </p>
-                    ) : null}
-                  </div>
-                  <div className="flex flex-1 flex-col px-6 pb-6 sm:px-8">
-                    {p.audience ? (
-                      <p className={`mt-4 text-[15px] font-semibold ${dark ? "text-white" : "text-teal-deep"}`}>{p.audience}</p>
-                    ) : null}
-                    <p className={`${p.audience ? "mt-1" : "mt-4"} text-[15px] ${dark ? "text-mist" : "text-slate"}`}>{p.detail}</p>
-                    <p className="mt-3 flex flex-wrap items-baseline justify-center gap-x-2">
-                      <span className="display text-5xl">{p.price}</span>
-                      {p.priceNote ? <span className={`font-medium ${dark ? "text-mist" : "text-slate"}`}>{p.priceNote}</span> : null}
-                    </p>
-                    <hr className={`my-5 ${dark ? "border-white/15" : "border-ink/10"}`} />
-                    <ul className={`flex-1 space-y-2.5 text-left text-[15px] ${dark ? "text-white" : "text-ink-soft"}`}>
-                      {p.points.map((pt) => (
-                        <li key={pt} className="flex gap-3">
-                          <Check />
-                          <span>{pt}</span>
-                        </li>
-                      ))}
-                    </ul>
-                    <a
-                      href={p.href}
-                      {...(p.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                      className="btn btn-gold mt-6 w-full"
-                    >
-                      {p.cta} <Arrow />
-                    </a>
-                  </div>
-                </article>
-              </TiltCard>
-            );
-          })}
-        </div>
+        <ProgramCards className="mt-10" />
 
         <p className="mt-8 text-ink-soft">
           Not sure which fits? Mike will look at your last 12 months and your goal, then tell you which program makes sense, or
@@ -307,6 +253,11 @@ function Programs() {
           <a href={site.consultUrl} target="_blank" rel="noopener noreferrer" className="draw-link font-semibold text-teal-deep">
             Book a free 30-minute consult
           </a>
+          , or{" "}
+          <Link href="/coaching-programs#compare" className="draw-link font-semibold text-teal-deep">
+            compare every program side by side
+          </Link>
+          .
         </p>
       </div>
     </section>
