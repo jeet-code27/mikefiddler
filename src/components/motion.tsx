@@ -334,3 +334,99 @@ export function FaqList({ items }: { items: { q: string; a: string }[] }) {
     </div>
   );
 }
+
+/**
+ * Program curriculum: a vertical line that fills as the section scrolls through, and each step's dot turns gold
+ * when the fill reaches it. The one scroll-linked moment on the Experience the Difference page.
+ */
+export function Timeline({ steps }: { steps: { title: string; body: string }[] }) {
+  const ref = useRef<HTMLOListElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 75%", "end 55%"] });
+  const fill = useSpring(scrollYProgress, { stiffness: 120, damping: 24, mass: 0.4 });
+  return (
+    <ol ref={ref} className="relative space-y-8 pl-12 sm:pl-16">
+      <span aria-hidden="true" className="absolute bottom-3 left-[15px] top-3 w-[3px] rounded-full bg-ink/10 sm:left-[23px]" />
+      <motion.span
+        aria-hidden="true"
+        style={{ scaleY: fill }}
+        className="absolute bottom-3 left-[15px] top-3 w-[3px] origin-top rounded-full bg-teal sm:left-[23px]"
+      />
+      {steps.map((s, i) => (
+        <TimelineStep key={s.title} step={s} progress={fill} at={steps.length === 1 ? 0 : i / (steps.length - 1)} />
+      ))}
+    </ol>
+  );
+}
+
+function TimelineStep({ step, progress, at }: { step: { title: string; body: string }; progress: MotionValue<number>; at: number }) {
+  const lit = useTransform(progress, [Math.max(0, at - 0.04), at], [0, 1]);
+  const bg = useTransform(lit, [0, 1], ["#ffffff", "#e8b54a"]);
+  const ring = useTransform(lit, [0, 1], ["rgb(11 27 43 / 0.15)", "rgb(232 181 74 / 0.35)"]);
+  const shadow = useMotionTemplate`0 0 0 6px ${ring}`;
+  return (
+    <li className="relative">
+      <motion.span
+        aria-hidden="true"
+        style={{ backgroundColor: bg, boxShadow: shadow }}
+        className="absolute -left-12 top-1 h-8 w-8 rounded-full border-[3px] border-white sm:-left-16 sm:h-12 sm:w-12"
+      />
+      <h3 className="text-xl font-bold sm:text-2xl">{step.title}</h3>
+      <p className="mt-2 max-w-xl leading-relaxed text-ink-soft">{step.body}</p>
+    </li>
+  );
+}
+
+/**
+ * Phones only: a booking bar that slides up once the hero's buttons have scrolled away, so the price and the next
+ * step are always one tap away. Hidden from lg up, where the summary card is sticky instead.
+ */
+export function StickyBookBar({
+  price,
+  note,
+  label,
+  href,
+}: {
+  price: string;
+  note?: string;
+  label: string;
+  href: string;
+}) {
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    const onScroll = () => {
+      const footer = document.querySelector("footer");
+      const nearEnd = footer ? footer.getBoundingClientRect().top < window.innerHeight : false;
+      setShow(window.scrollY > 560 && !nearEnd);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+  const external = href.startsWith("http");
+  return (
+    <AnimatePresence>
+      {show ? (
+        <motion.div
+          initial={{ y: "110%" }}
+          animate={{ y: 0 }}
+          exit={{ y: "110%" }}
+          transition={{ duration: 0.35, ease }}
+          className="fixed inset-x-3 bottom-3 z-40 flex items-center justify-between gap-3 rounded-[1.75rem] bg-night p-2 pl-5 text-white shadow-[0_20px_40px_-12px_rgb(12_36_49/0.6)] lg:hidden"
+          style={{ paddingBottom: "max(0.5rem, env(safe-area-inset-bottom))" }}
+        >
+          <p className="min-w-0 leading-tight">
+            <span className="display block text-2xl">{price}</span>
+            {note ? <span className="block truncate text-xs text-mist">{note}</span> : null}
+          </p>
+          <a
+            href={href}
+            {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+            className="btn btn-gold shrink-0 px-5 py-3 text-sm"
+          >
+            {label}
+          </a>
+        </motion.div>
+      ) : null}
+    </AnimatePresence>
+  );
+}

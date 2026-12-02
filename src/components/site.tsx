@@ -224,6 +224,12 @@ export function ProgramCards({ className = "" }: { className?: string }) {
                   >
                     {p.cta} <Arrow />
                   </a>
+                  <Link
+                    href={`/coaching-programs/${p.slug}`}
+                    className={`draw-link mx-auto mt-4 text-sm font-semibold ${dark ? "text-white" : "text-teal-deep"}`}
+                  >
+                    See program details
+                  </Link>
                 </div>
               </article>
             </TiltCard>

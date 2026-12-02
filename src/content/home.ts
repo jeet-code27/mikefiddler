@@ -96,6 +96,8 @@ export const testimonials = {
 };
 
 export type Program = {
+  /** Path segment under /coaching-programs/. */
+  slug: string;
   name: string;
   detail: string;
   /** Who the program is for, shown above the detail line. */
@@ -115,6 +117,7 @@ export type Program = {
 // Order and "Most popular" set by the client (Nov 30, 2026): Group left, One-on-One in the middle.
 export const programs: Program[] = [
   {
+    slug: "group-coaching",
     name: "Group Coaching",
     detail: "5 to 10 agents, for agents getting started or re-started. Weekly on Zoom for 45 to 60 minutes",
     price: "$149",
@@ -129,6 +132,7 @@ export const programs: Program[] = [
     href: site.consultUrl,
   },
   {
+    slug: "one-on-one-coaching",
     name: "One-on-One Coaching",
     detail: "Weekly video calls that fit your schedule",
     price: "$479",
@@ -148,6 +152,7 @@ export const programs: Program[] = [
     href: site.consultUrl,
   },
   {
+    slug: "experience-the-difference",
     name: "Experience the Difference",
     audience: "For Broker/Owners who'd like to get more of their agents trained",
     detail: "9 sessions: eight one-hour weekly sessions plus a follow-up",
