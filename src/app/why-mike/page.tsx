@@ -5,7 +5,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { LiteYouTube } from "@/components/LiteYouTube";
+import { HeroVideo } from "@/components/HeroVideo";
 import { TiltCard } from "@/components/motion";
 import { Arrow, Footer, PlanBand, SkillList, initials, nightGlow } from "@/components/site";
 import { lindsey, site, testimonials, videos } from "@/content/home";
@@ -41,12 +41,10 @@ function PageHero() {
         </div>
         <div className="enter lg:col-span-5" style={{ "--d": "150ms" } as React.CSSProperties}>
           <TiltCard max={5} className="rounded-[2.5rem] bg-white p-3 shadow-[0_30px_60px_-20px_rgb(0_0_0/0.55)]">
-            <LiteYouTube
-              id={videos.whyMike.id}
-              title={`${videos.whyMike.title}, a video by Mike Fiddler`}
-              poster={videos.whyMike.poster}
-              preload
-              sizes="(min-width: 1024px) 520px, 100vw"
+            <HeroVideo
+              src={videos.hero.src}
+              poster={videos.hero.poster}
+              title={videos.hero.title}
               className="rounded-[2rem]"
             />
           </TiltCard>

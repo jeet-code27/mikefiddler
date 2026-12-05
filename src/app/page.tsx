@@ -6,6 +6,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { LeadForm } from "@/components/LeadForm";
+import { HeroVideo } from "@/components/HeroVideo";
 import { LiteYouTube } from "@/components/LiteYouTube";
 import { VideoHub } from "@/components/VideoHub";
 import { DisciplineStairs, FaqList, QuoteHighlight, TiltCard } from "@/components/motion";
@@ -71,15 +72,13 @@ function Hero() {
         </div>
 
         <div className="enter lg:col-span-5" style={d(200)}>
-          {/* The video is 640px wide, so the card stops at 560px rather than blowing it up. */}
+          {/* Card stops at 560px so the video card stays beside the headline, not on top of it. */}
           <div className="mx-auto max-w-[560px] lg:mr-0">
             <TiltCard max={6} className="rounded-[2.5rem] bg-white p-3 text-ink shadow-[0_30px_60px_-20px_rgb(0_0_0/0.55)]">
-            <LiteYouTube
-              id={videos.whyMike.id}
-              title={`${videos.whyMike.title}, a video by Mike Fiddler`}
-              poster={videos.whyMike.poster}
-              preload
-              sizes="(min-width: 1024px) 520px, 100vw"
+            <HeroVideo
+              src={videos.hero.src}
+              poster={videos.hero.poster}
+              title={videos.hero.title}
               className="rounded-[2rem]"
             />
             <dl className="mt-3 grid grid-cols-3 gap-2">

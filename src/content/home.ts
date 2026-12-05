@@ -173,8 +173,13 @@ export const programs: Program[] = [
 
 export const videos = {
   discipline: { id: "12E5N0yYIyE", title: "Discipline" },
-  // From the old mikefiddler.com/why-mike page; poster is the still that page used.
-  whyMike: { id: "sJbkT-c5fno", title: "Best Kept Secret in Real Estate", poster: "/images/mike-video-poster.webp" },
+  // Mike's new intro video (Dec 2026), hosted on Cloudinary. Plays on the home and Why Mike heroes.
+  // It replaced the old "Best Kept Secret in Real Estate" YouTube video (sJbkT-c5fno).
+  hero: {
+    src: "https://res.cloudinary.com/qwu7r26p/video/upload/v1796446771/hero-section.mp4",
+    poster: "/images/hero-video-poster.webp",
+    title: "A message from Mike Fiddler",
+  },
   harper: [
     { id: "nHLkIEqwbUc", part: 1 },
     { id: "TW-5sOpxEhA", part: 2 },
