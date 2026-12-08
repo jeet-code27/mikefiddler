@@ -10,6 +10,7 @@ export const site = {
   phone: "(860) 638-9816",
   phoneHref: "tel:+18606389816",
   email: "mike@mikefiddler.com",
+  url: "https://mikefiddler.com",
   location: "Middletown, Connecticut",
   consultUrl: "https://calendly.com/mikefiddlercoaching/one-on-one-coaching",
   year: 2026,
@@ -179,6 +180,12 @@ export const videos = {
     src: "https://res.cloudinary.com/qwu7r26p/video/upload/v1796446771/hero-section.mp4",
     poster: "/images/hero-video-poster.webp",
     title: "A message from Mike Fiddler",
+  },
+  // Lindsey’s video testimonial (Dec 2026), a vertical 9:16 reel on Cloudinary. Shown with her written story.
+  lindsey: {
+    src: "https://res.cloudinary.com/qwu7r26p/video/upload/v1796732748/Mike_testimonial_ad_reel.mp4",
+    poster: "/images/lindsey-video-poster.webp",
+    title: "Lindsey S Emanuel on coaching with Mike Fiddler",
   },
   harper: [
     { id: "nHLkIEqwbUc", part: 1 },

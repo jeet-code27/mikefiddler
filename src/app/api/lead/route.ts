@@ -1,46 +1,65 @@
-// Lead capture endpoint for the homepage forms.
-// TODO before launch: connect the email tool (Kit/ConvertKit, ActiveCampaign or similar).
-// Set LEAD_WEBHOOK_URL to that tool's form/webhook endpoint and submissions are forwarded there.
-// Without it, submissions are only logged on the server (fine for preview, NOT for launch).
+import { after } from "next/server"
+import { getDb, hasDatabase } from "@/lib/server/db"
+import { clientKey, rateLimit } from "@/lib/server/rate-limit"
+import { sendLeadEmails, type LeadType } from "@/lib/server/mailer"
 
-const LISTS = new Set(["business-plan", "friday-call"]);
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+const TYPES = new Set<LeadType>(["business-plan", "friday-call"])
 
-export async function POST(request: Request) {
-  let body: Record<string, unknown>;
+const str = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "")
+
+/** Public endpoint for the business plan and Friday call forms. Saves the lead, then emails the agent and Mike. */
+export async function POST(req: Request) {
+  if (!hasDatabase()) {
+    return Response.json({ error: "The form isn't connected yet. Please email mike@mikefiddler.com." }, { status: 503 })
+  }
+
+  let body: Record<string, unknown>
   try {
-    body = await request.json();
+    body = await req.json()
   } catch {
-    return Response.json({ error: "Invalid request" }, { status: 400 });
+    return Response.json({ error: "Invalid request" }, { status: 400 })
   }
 
-  const email = String(body.email ?? "").trim();
-  const firstName = String(body.firstName ?? "").trim();
-  const list = String(body.list ?? "");
+  // Honeypot: real visitors never see or fill this field, bots usually do.
+  if (str(body.website, 200)) return Response.json({ ok: true })
 
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !firstName || !LISTS.has(list)) {
-    return Response.json({ error: "First name and a valid email are required" }, { status: 400 });
+  const type = str(body.list, 30) as LeadType
+  const firstName = str(body.firstName, 60)
+  const lastName = str(body.lastName, 60)
+  const email = str(body.email, 200).toLowerCase()
+  const phone = str(body.mobile, 40)
+
+  if (!TYPES.has(type) || !firstName || !EMAIL_RE.test(email)) {
+    return Response.json({ error: "First name and a valid email are required" }, { status: 400 })
   }
 
-  const lead = {
-    list,
-    firstName,
-    lastName: String(body.lastName ?? "").trim() || undefined,
+  if (!(await rateLimit("lead", clientKey(req), 6, 15 * 60))) {
+    return Response.json({ error: "Too many sign-ups in a short time. Please try again later." }, { status: 429 })
+  }
+
+  const name = [firstName, lastName].filter(Boolean).join(" ")
+  const db = await getDb()
+  const now = new Date()
+  const { insertedId } = await db.collection("leads").insertOne({
+    type,
+    name,
     email,
-    mobile: String(body.mobile ?? "").trim() || undefined,
-    submittedAt: new Date().toISOString(),
-  };
+    phone,
+    details: [],
+    status: "new",
+    notes: "",
+    source: str(req.headers.get("referer"), 300),
+    userAgent: str(req.headers.get("user-agent"), 300),
+    createdAt: now,
+    updatedAt: now,
+  })
 
-  const webhook = process.env.LEAD_WEBHOOK_URL;
-  if (webhook) {
-    const res = await fetch(webhook, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(lead),
-    });
-    if (!res.ok) return Response.json({ error: "Could not save your details" }, { status: 502 });
-  } else {
-    console.warn("[lead] LEAD_WEBHOOK_URL not set; lead not forwarded:", lead.list, lead.submittedAt);
-  }
+  // Send the emails after responding, so the visitor isn't kept waiting on SMTP.
+  after(async () => {
+    const mail = await sendLeadEmails({ id: insertedId.toHexString(), type, name, email, phone, fields: [] })
+    await db.collection("leads").updateOne({ _id: insertedId }, { $set: { mail } })
+  })
 
-  return Response.json({ ok: true });
+  return Response.json({ ok: true })
 }

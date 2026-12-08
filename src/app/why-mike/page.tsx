@@ -131,9 +131,12 @@ function LindseyStory() {
             From $30,000 to almost $300,000: Lindsey&apos;s story
           </h2>
           <div className="mt-10 grid gap-10 lg:grid-cols-12">
-            <blockquote className="text-2xl font-semibold leading-snug sm:text-3xl lg:col-span-5">
-              &ldquo;{lindsey.quote}&rdquo;
-            </blockquote>
+            <div className="lg:col-span-5">
+              <blockquote className="text-2xl font-semibold leading-snug sm:text-3xl">&ldquo;{lindsey.quote}&rdquo;</blockquote>
+              <div className="mt-10 max-w-[300px]">
+                <HeroVideo vertical {...videos.lindsey} sizes="300px" className="ring-1 ring-white/15" />
+              </div>
+            </div>
             <div className="space-y-5 text-lg leading-relaxed text-mist lg:col-span-7">
               {lindsey.story.map((p) => (
                 <p key={p.slice(0, 24)}>{p}</p>

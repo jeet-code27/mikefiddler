@@ -9,17 +9,19 @@ type Props = {
   title: string;
   sizes?: string;
   className?: string;
+  /** Phone-shaped (9:16) video, such as a reel. */
+  vertical?: boolean;
 };
 
 /**
  * A self-hosted video (Cloudinary) that behaves like the YouTube players on the site: a poster and a play button
  * until clicked, then the real <video> with sound and controls. Nothing of the ~19 MB file loads before the click.
  */
-export function HeroVideo({ src, poster, title, sizes = "(min-width: 1024px) 520px, 100vw", className = "" }: Props) {
+export function HeroVideo({ src, poster, title, sizes = "(min-width: 1024px) 520px, 100vw", className = "", vertical = false }: Props) {
   const [playing, setPlaying] = useState(false);
 
   return (
-    <div className={`relative aspect-video w-full overflow-hidden rounded-3xl bg-ink ${className}`}>
+    <div className={`relative ${vertical ? "aspect-[9/16]" : "aspect-video"} w-full overflow-hidden rounded-3xl bg-ink ${className}`}>
       {playing ? (
         <video
           className="absolute inset-0 h-full w-full bg-ink object-contain"

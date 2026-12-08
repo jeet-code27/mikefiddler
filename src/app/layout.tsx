@@ -43,7 +43,10 @@ export default function RootLayout({
         <MotionProvider>
           {/* The header lives here, outside each page, on purpose: it is position:fixed, and Next.js skips its
               scroll-to-top when a page's first box is already on screen. Inside a page it made links open mid-page. */}
-          <Header />
+          {/* data-site-chrome: the admin layout hides this, since the panel has its own navigation. */}
+          <div data-site-chrome className="contents">
+            <Header />
+          </div>
           {children}
         </MotionProvider>
       </body>

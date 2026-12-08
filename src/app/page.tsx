@@ -162,27 +162,35 @@ function Results() {
           ))}
         </dl>
 
-        <figure className="mt-16 max-w-5xl">
-          <QuoteHighlight text={`“${lindsey.quote}”`} />
-          <figcaption className="mt-8 flex items-center gap-4">
-            <span className="flex h-14 w-14 items-center justify-center rounded-full bg-teal-deep text-lg font-bold text-white">
-              {initials(lindsey.name)}
-            </span>
-            <span>
-              <span className="block text-lg font-semibold">{lindsey.name}</span>
-              <span className="text-slate">{lindsey.org}</span>
-            </span>
-          </figcaption>
-        </figure>
+        <div className="mt-16 grid items-center gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-8">
+            <figure>
+              <QuoteHighlight text={`“${lindsey.quote}”`} />
+              <figcaption className="mt-8 flex items-center gap-4">
+                <span className="flex h-14 w-14 items-center justify-center rounded-full bg-teal-deep text-lg font-bold text-white">
+                  {initials(lindsey.name)}
+                </span>
+                <span>
+                  <span className="block text-lg font-semibold">{lindsey.name}</span>
+                  <span className="text-slate">{lindsey.org}</span>
+                </span>
+              </figcaption>
+            </figure>
 
-        <p className="mt-10 max-w-2xl text-lg text-ink-soft">{lindsey.teaser}</p>
-        <div className="mt-5 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
-          <Link href="/why-mike#lindsey" className="btn btn-gold">
-            Read Lindsey&apos;s full story <Arrow />
-          </Link>
-          <Link href="/why-mike#stories" className="btn btn-ghost">
-            More stories from agents
-          </Link>
+            <p className="mt-10 max-w-2xl text-lg text-ink-soft">{lindsey.teaser}</p>
+            <div className="mt-5 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
+              <Link href="/why-mike#lindsey" className="btn btn-gold">
+                Read Lindsey&apos;s full story <Arrow />
+              </Link>
+              <Link href="/why-mike#stories" className="btn btn-ghost">
+                More stories from agents
+              </Link>
+            </div>
+          </div>
+          <div className="mx-auto w-full max-w-[300px] lg:col-span-4 lg:mr-0">
+            <HeroVideo vertical {...videos.lindsey} sizes="300px" className="shadow-[var(--shadow-lift)]" />
+            <p className="mt-3 text-center text-sm text-slate">Watch Lindsey tell it herself</p>
+          </div>
         </div>
         <p className="mt-8 text-xs text-slate">
           Results described are from individual clients and are not typical or guaranteed. Your results depend on your effort,

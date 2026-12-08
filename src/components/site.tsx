@@ -145,7 +145,7 @@ export function Footer() {
           <nav aria-label="Footer" className="md:col-span-4">
             <p className="font-semibold text-gold">Explore</p>
             <ul className="mt-3 grid grid-cols-2 gap-x-4 text-mist">
-              {nav.map((n) => (
+              {[...nav, { href: "/blog", label: "Blog" }].map((n) => (
                 <li key={n.href}>
                   <Link href={n.href} className="draw-link inline-flex min-h-11 items-center">
                     {n.label}
