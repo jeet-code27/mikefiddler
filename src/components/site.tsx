@@ -165,7 +165,17 @@ export function Footer() {
             Results described on this site are from individual clients and are not typical or guaranteed. Your results depend on
             your effort, market, experience and other factors.
           </p>
-          <p className="mt-3">© {site.year} {site.name}</p>
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
+            <p>© {site.year} {site.name}</p>
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+              <Link href="/privacy-policy" className="draw-link inline-flex min-h-11 items-center">
+                Privacy Policy
+              </Link>
+              <Link href="/terms" className="draw-link inline-flex min-h-11 items-center">
+                Terms &amp; Conditions
+              </Link>
+            </div>
+          </div>
         </div>
       </div>
     </footer>
