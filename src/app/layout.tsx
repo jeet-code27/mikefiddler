@@ -29,6 +29,9 @@ export const metadata: Metadata = {
     siteName: "Mike Fiddler Training & Coaching",
     type: "website",
   },
+  // Renders <meta name="apple-mobile-web-app-title" content="Mike Fiddler" />. The icons themselves come from
+  // the favicon.ico, icon0.svg, icon1.png, apple-icon.png and manifest.json files in this folder.
+  appleWebApp: { title: "Mike Fiddler" },
 };
 
 export default function RootLayout({
