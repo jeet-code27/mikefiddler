@@ -118,6 +118,38 @@ export function PlanBand() {
   );
 }
 
+const socials = [
+  {
+    label: "Instagram",
+    href: "https://www.instagram.com/kaidy.forbess",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5" aria-hidden="true">
+        <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+        <circle cx="12" cy="12" r="4.2" />
+        <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+      </svg>
+    ),
+  },
+  {
+    label: "Facebook",
+    href: "https://www.facebook.com/share/1CWZSNdRpv/?mibextid=wwXIfr",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5" aria-hidden="true">
+        <path d="M13.5 21v-7.8h2.6l.4-3h-3V8.3c0-.9.3-1.5 1.5-1.5h1.6V4.1c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1v2.1H7.5v3h2.7V21h3.3z" />
+      </svg>
+    ),
+  },
+  {
+    label: "X",
+    href: "https://x.com/kaidyforbess?s=11",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4" aria-hidden="true">
+        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+      </svg>
+    ),
+  },
+];
+
 export function Footer() {
   return (
     <footer className="bg-night text-white" style={nightGlow("92% 0%", "0% 100%")}>
@@ -129,6 +161,21 @@ export function Footer() {
               <Image src="/images/logo-full.png" alt="" width={600} height={283} className="h-16 w-auto" />
             </Link>
             <p className="display mt-6 text-3xl">Raise your bar today.</p>
+            <ul className="mt-5 flex flex-wrap items-center gap-3" aria-label="Social links">
+              {socials.map((s) => (
+                <li key={s.label}>
+                  <a
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={s.label}
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-mist ring-1 ring-white/15 transition hover:bg-gold hover:text-ink hover:ring-gold"
+                  >
+                    {s.icon}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
           <div className="md:col-span-3">
             <p className="font-semibold text-gold">Contact</p>
