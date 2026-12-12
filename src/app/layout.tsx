@@ -25,10 +25,12 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Mike Fiddler Training & Coaching",
     description: "Win more listings without paying for leads.",
-    url: "https://mikefiddler.com",
     siteName: "Mike Fiddler Training & Coaching",
     type: "website",
+    locale: "en_US",
   },
+  twitter: { card: "summary_large_image" },
+  robots: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
   // Renders <meta name="apple-mobile-web-app-title" content="Mike Fiddler" />. The icons themselves come from
   // the favicon.ico, icon0.svg, icon1.png, apple-icon.png and manifest.json files in this folder.
   appleWebApp: { title: "Mike Fiddler" },

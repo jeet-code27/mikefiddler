@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 /*
  * Kind: service (people hire a real estate coach). Sold: coaching for real estate agents. Main action: Get the free plan.
  * Deal: client's own colours (logo teal #009bc1, gold #e8b54a, ink #0b1b2b) on flat light grounds; Anton + Inter.
@@ -12,6 +13,20 @@ import { VideoHub } from "@/components/VideoHub";
 import { DisciplineStairs, FaqList, QuoteHighlight, TiltCard } from "@/components/motion";
 import { Arrow, Footer, PlanBand, ProgramCards, SkillList, initials, nightGlow } from "@/components/site";
 import { disciplineSteps, faqs, lindsey, proof, site, videos } from "@/content/home";
+
+// Title and description come from the root layout; the home page adds its canonical URL.
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+  // A page openGraph replaces the layout one, so the full set is repeated here.
+  openGraph: {
+    title: "Mike Fiddler Training & Coaching",
+    description: "Win more listings without paying for leads.",
+    url: "/",
+    siteName: "Mike Fiddler Training & Coaching",
+    type: "website",
+    locale: "en_US",
+  },
+};
 
 /* ---------------------------------------------------------------- Hero */
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
