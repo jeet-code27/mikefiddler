@@ -18,7 +18,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://mikefiddler.com"),
+  metadataBase: new URL("https://www.mikefiddler.com"),
   title: "Real Estate Coach for Agents | Mike Fiddler, Connecticut",
   description:
     "Coaching that helps real estate agents win more listings without buying leads. Free Friday call, Experience the Difference training, group and one-on-one coaching with Mike Fiddler.",
@@ -34,6 +34,8 @@ export const metadata: Metadata = {
   // Renders <meta name="apple-mobile-web-app-title" content="Mike Fiddler" />. The icons themselves come from
   // the favicon.ico, icon0.svg, icon1.png, apple-icon.png and manifest.json files in this folder.
   appleWebApp: { title: "Mike Fiddler" },
+  // ChatGPT business profile verification. Renders <meta name="business-profile-verification" content="..." />.
+  other: { "business-profile-verification": "emul8X16lCF_r0Ei49VVeCVh6TIxz42fHvzeCxe27GY" },
 };
 
 export default function RootLayout({

@@ -10,7 +10,7 @@ export const site = {
   phone: "(860) 638-9816",
   phoneHref: "tel:+18606389816",
   email: "mike@mikefiddler.com",
-  url: "https://mikefiddler.com",
+  url: "https://www.mikefiddler.com",
   location: "Middletown, Connecticut",
   consultUrl: "https://calendly.com/mikefiddlercoaching/one-on-one-coaching",
   year: 2026,

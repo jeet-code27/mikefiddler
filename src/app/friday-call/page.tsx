@@ -219,8 +219,8 @@ const jsonLd = {
     {
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: "https://mikefiddler.com/" },
-        { "@type": "ListItem", position: 2, name: "Friday call", item: "https://mikefiddler.com/friday-call" },
+        { "@type": "ListItem", position: 1, name: "Home", item: "https://www.mikefiddler.com/" },
+        { "@type": "ListItem", position: 2, name: "Friday call", item: "https://www.mikefiddler.com/friday-call" },
       ],
     },
     {
@@ -236,10 +236,10 @@ const jsonLd = {
         duration: "PT45M",
         scheduleTimezone: "America/New_York",
       },
-      location: { "@type": "VirtualLocation", url: "https://mikefiddler.com/friday-call" },
-      organizer: { "@type": "Person", name: "Mike Fiddler", url: "https://mikefiddler.com/why-mike" },
+      location: { "@type": "VirtualLocation", url: "https://www.mikefiddler.com/friday-call" },
+      organizer: { "@type": "Person", name: "Mike Fiddler", url: "https://www.mikefiddler.com/why-mike" },
       isAccessibleForFree: true,
-      offers: { "@type": "Offer", price: "0", priceCurrency: "USD", url: "https://mikefiddler.com/friday-call" },
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD", url: "https://www.mikefiddler.com/friday-call" },
     },
     {
       "@type": "FAQPage",

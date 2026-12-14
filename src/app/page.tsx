@@ -395,10 +395,10 @@ const jsonLd = {
   "@graph": [
     {
       "@type": "Organization",
-      "@id": "https://mikefiddler.com/#org",
+      "@id": "https://www.mikefiddler.com/#org",
       name: site.name,
-      url: "https://mikefiddler.com",
-      logo: "https://mikefiddler.com/images/logo-full.png",
+      url: "https://www.mikefiddler.com",
+      logo: "https://www.mikefiddler.com/images/logo-full.png",
       telephone: "+1-860-638-9816",
       email: site.email,
       address: { "@type": "PostalAddress", addressLocality: "Middletown", addressRegion: "CT", addressCountry: "US" },
@@ -407,7 +407,7 @@ const jsonLd = {
       "@type": "Person",
       name: "Mike Fiddler",
       jobTitle: "Real Estate Coach",
-      worksFor: { "@id": "https://mikefiddler.com/#org" },
+      worksFor: { "@id": "https://www.mikefiddler.com/#org" },
       address: { "@type": "PostalAddress", addressLocality: "Middletown", addressRegion: "CT", addressCountry: "US" },
       knowsAbout: ["Listing FSBOs", "Expired listings", "Referral marketing", "Listing presentations"],
     },

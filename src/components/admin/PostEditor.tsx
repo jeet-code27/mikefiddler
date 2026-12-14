@@ -134,7 +134,7 @@ const SCHEMA_TEMPLATES: Record<string, object> = {
     startDate: "2027-01-08T09:00-05:00",
     endDate: "2027-01-08T09:45-05:00",
     eventAttendanceMode: "https://schema.org/OnlineEventAttendanceMode",
-    location: { "@type": "VirtualLocation", url: "https://mikefiddler.com/friday-call" },
+    location: { "@type": "VirtualLocation", url: "https://www.mikefiddler.com/friday-call" },
   },
 }
 

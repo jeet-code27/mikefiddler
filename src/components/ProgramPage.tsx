@@ -301,15 +301,15 @@ const toNumber = (price: string) => price.replace(/[^0-9.]/g, "");
 
 export function ProgramPage({ d }: { d: ProgramPageData }) {
   const p = d.program;
-  const url = `https://mikefiddler.com/coaching-programs/${p.slug}`;
+  const url = `https://www.mikefiddler.com/coaching-programs/${p.slug}`;
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: "https://mikefiddler.com/" },
-          { "@type": "ListItem", position: 2, name: "Coaching programs", item: "https://mikefiddler.com/coaching-programs" },
+          { "@type": "ListItem", position: 1, name: "Home", item: "https://www.mikefiddler.com/" },
+          { "@type": "ListItem", position: 2, name: "Coaching programs", item: "https://www.mikefiddler.com/coaching-programs" },
           { "@type": "ListItem", position: 3, name: p.name, item: url },
         ],
       },
@@ -318,7 +318,7 @@ export function ProgramPage({ d }: { d: ProgramPageData }) {
         name: p.name,
         description: d.seoDescription,
         url,
-        provider: { "@type": "Person", name: "Mike Fiddler", url: "https://mikefiddler.com/why-mike" },
+        provider: { "@type": "Person", name: "Mike Fiddler", url: "https://www.mikefiddler.com/why-mike" },
         areaServed: "US",
         offers: { "@type": "Offer", price: toNumber(p.price), priceCurrency: "USD", url },
       },
