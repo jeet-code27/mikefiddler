@@ -34,8 +34,11 @@ export const metadata: Metadata = {
   // Renders <meta name="apple-mobile-web-app-title" content="Mike Fiddler" />. The icons themselves come from
   // the favicon.ico, icon0.svg, icon1.png, apple-icon.png and manifest.json files in this folder.
   appleWebApp: { title: "Mike Fiddler" },
-  // ChatGPT business profile verification. Renders <meta name="business-profile-verification" content="..." />.
-  other: { "business-profile-verification": "emul8X16lCF_r0Ei49VVeCVh6TIxz42fHvzeCxe27GY" },
+  // ChatGPT business profile verification. Each code renders its own
+  // <meta name="business-profile-verification" content="..." /> tag; keep old codes so earlier verifications stay valid.
+  other: {
+    "business-profile-verification": ["emul8X16lCF_r0Ei49VVeCVh6TIxz42fHvzeCxe27GY", "10SJaWA3bE8-6Wb0laWG-0V7uYaZml5NIIPQO_UHbU0"],
+  },
 };
 
 export default function RootLayout({
