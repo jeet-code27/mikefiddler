@@ -118,6 +118,38 @@ export function PlanBand() {
   );
 }
 
+const socials = [
+  {
+    label: "Instagram",
+    href: "https://www.instagram.com/coachmikefiddler",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5" aria-hidden="true">
+        <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+        <circle cx="12" cy="12" r="4.2" />
+        <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+      </svg>
+    ),
+  },
+  {
+    label: "Facebook",
+    href: "https://www.facebook.com/share/1CrE9GcBuM/?mibextid=wwXIfr",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5" aria-hidden="true">
+        <path d="M13.5 21v-7.8h2.6l.4-3h-3V8.3c0-.9.3-1.5 1.5-1.5h1.6V4.1c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1v2.1H7.5v3h2.7V21h3.3z" />
+      </svg>
+    ),
+  },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/mikefiddler/",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="currentColor" className="h-[18px] w-[18px]" aria-hidden="true">
+        <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3V9.75zm6.5 0h3.8v1.55h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1V21h-4v-4.9c0-1.17-.02-2.68-1.63-2.68-1.64 0-1.89 1.28-1.89 2.6V21h-3.9V9.75z" />
+      </svg>
+    ),
+  },
+];
+
 export function Footer() {
   return (
     <footer className="bg-night text-white" style={nightGlow("92% 0%", "0% 100%")}>
@@ -129,6 +161,21 @@ export function Footer() {
               <Image src="/images/logo-full.png" alt="" width={600} height={283} className="h-16 w-auto" />
             </Link>
             <p className="display mt-6 text-3xl">Raise your bar today.</p>
+            <ul className="mt-5 flex flex-wrap items-center gap-3" aria-label="Social links">
+              {socials.map((s) => (
+                <li key={s.label}>
+                  <a
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={s.label}
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-mist ring-1 ring-white/15 transition hover:bg-gold hover:text-ink hover:ring-gold"
+                  >
+                    {s.icon}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
           <div className="md:col-span-3">
             <p className="font-semibold text-gold">Contact</p>
