@@ -14,9 +14,9 @@ import { Arrow, Footer, PlanBand, nightGlow } from "@/components/site";
 import { videos } from "@/content/home";
 
 export const metadata: Metadata = {
-  title: "Free Weekly Real Estate Training Call | Fridays 9 AM ET | Mike Fiddler",
+  title: "Free Real Estate Coaching Call for Agents | Friday 9 AM ET",
   description:
-    "Join Mike Fiddler's free Friday call for real estate agents. 45 minutes on Zoom, one idea you can use the same day, then open questions. Every Friday at 9 AM Eastern.",
+    "Join a free real estate coaching call every Friday at 9 AM ET. Get one useful idea on listings, FSBOs and expireds to use that day. Save your free seat today.",
   alternates: { canonical: "/friday-call" },
 };
 

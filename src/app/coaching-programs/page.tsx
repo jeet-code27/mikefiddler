@@ -17,9 +17,9 @@ import {
 import { programPages } from "@/content/programs";
 
 export const metadata: Metadata = {
-  title: "Real Estate Coaching Programs and Prices | Mike Fiddler",
+  title: "Real Estate Coaching Programs & Prices | Mike Fiddler CT",
   description:
-    "Compare Mike Fiddler's real estate coaching: group coaching at $149 a month, one-on-one coaching at $479 a month, and Experience the Difference for brokers. Every price listed.",
+    "Compare real estate coaching programs with prices on the page: group coaching, one-on-one coaching and broker training. Book a free consult with Mike Fiddler.",
   alternates: { canonical: "/coaching-programs" },
 };
 

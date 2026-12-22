@@ -39,9 +39,9 @@ const story = (name: string): Quote => {
 export const programPages: Record<string, ProgramPageData> = {
   "group-coaching": {
     program: bySlug("group-coaching"),
-    seoTitle: "Real Estate Group Coaching on Zoom | Mike Fiddler",
+    seoTitle: "Real Estate Group Coaching for Agents | From $149 a Month",
     seoDescription:
-      "Weekly group coaching for real estate agents getting started or re-started: 5 to 10 agents on Zoom, scripts, techniques and a personal business plan. $149 a month.",
+      "Join real estate group coaching with 5 to 10 agents. Weekly Zoom calls, top-producer scripts, a personal business plan and an accountability tracker. Join now.",
     h1: "Weekly coaching with agents who are working as hard as you",
     lead: "Group Coaching is 5 to 10 agents on Zoom every week for 45 to 60 minutes. You review your numbers, practise scripts, solve the deal that's stuck, and keep each other honest.",
     image: {
@@ -90,9 +90,9 @@ export const programPages: Record<string, ProgramPageData> = {
 
   "one-on-one-coaching": {
     program: bySlug("one-on-one-coaching"),
-    seoTitle: "One-on-One Real Estate Coaching with Mike Fiddler",
+    seoTitle: "One-on-One Real Estate Coaching for Agents | Mike Fiddler",
     seoDescription:
-      "Private real estate coaching: weekly video calls with Mike, a 15-minute listing presentation, your 2027 business plan, a referral network and an accountability tracker. $479 a month.",
+      "Get one-on-one real estate coaching with weekly video calls. Build a 15-minute listing presentation and a referral business. Book a free consult with Mike.",
     h1: "One-on-one coaching for agents ready for their best year",
     lead: "Private coaching is you and Mike, every week. Together you build your 15-minute listing presentation, map your referral network, and track the numbers that predict your income.",
     image: {
@@ -145,9 +145,9 @@ export const programPages: Record<string, ProgramPageData> = {
 
   "experience-the-difference": {
     program: bySlug("experience-the-difference"),
-    seoTitle: "Experience the Difference: Real Estate Agent Training for Brokers | Mike Fiddler",
+    seoTitle: "Real Estate Sales Training for Brokers | Mike Fiddler CT",
     seoDescription:
-      "Nine live sessions that train your agents to find motivated sellers, turn leads into appointments and handle objections. For Broker/Owners. $749 or 3 monthly payments of $275.",
+      "Real estate sales training for brokers and owners. Nine sessions help agents find sellers, book appointments and handle objections. Contact Mike for details.",
     h1: "Eight weeks to a listing business you can run on one page",
     lead: "Experience the Difference is eight one-hour weekly sessions plus a follow-up, in a group small enough that Mike knows every agent's numbers by week two.",
     image: {

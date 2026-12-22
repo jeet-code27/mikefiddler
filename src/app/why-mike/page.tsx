@@ -11,9 +11,9 @@ import { Arrow, Footer, PlanBand, SkillList, initials, nightGlow } from "@/compo
 import { lindsey, site, testimonials, videos } from "@/content/home";
 
 export const metadata: Metadata = {
-  title: "Why Mike Fiddler | Real Estate Coach for Agents",
+  title: "Why Choose Mike Fiddler | Real Estate Coach, Middletown CT",
   description:
-    "How Mike Fiddler went from no savings to the top 10 of a 2,000-agent company, the three skills he coaches, and stories from agents he has coached.",
+    "Meet Mike Fiddler, a Middletown, CT real estate coach who went from new agent to Top 10 of 2,000+ agents. Read his story and results from agents he coaches.",
   alternates: { canonical: "/why-mike" },
 };
 

@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://www.mikefiddler.com"),
   title: "Real Estate Coach for Agents | Mike Fiddler, Connecticut",
   description:
-    "Coaching that helps real estate agents win more listings without buying leads. Free Friday call, Experience the Difference training, group and one-on-one coaching with Mike Fiddler.",
+    "Real estate coach in Connecticut helping agents win more listings without buying leads. Join the free Friday call or book a free consult with Mike Fiddler.",
   openGraph: {
     title: "Mike Fiddler Training & Coaching",
     description: "Win more listings without paying for leads.",

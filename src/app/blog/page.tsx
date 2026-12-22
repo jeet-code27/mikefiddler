@@ -5,8 +5,8 @@ import { Footer, PlanBand, nightGlow } from "@/components/site"
 import { getPublishedPosts } from "@/lib/server/blog"
 
 export const metadata: Metadata = {
-  title: "Real Estate Coaching Blog | Mike Fiddler",
-  description: "Scripts, systems and business planning advice for real estate agents from coach Mike Fiddler.",
+  title: "Real Estate Coaching Blog | Listing Tips from Mike Fiddler",
+  description: "Read real estate coaching tips on getting listings, FSBO and expired scripts, referrals and weekly accountability from Connecticut coach Mike Fiddler. Read now.",
   alternates: { canonical: "/blog" },
   openGraph: {
     title: "The Mike Fiddler Blog | Real Estate Coaching",
