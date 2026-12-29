@@ -1,6 +1,6 @@
-import { FileText, Video, type LucideIcon } from "lucide-react"
+import { FileText, Megaphone, Video, type LucideIcon } from "lucide-react"
 
-export type LeadType = "friday-call" | "business-plan"
+export type LeadType = "friday-call" | "business-plan" | "free-consult"
 
 /** How each website form shows up in the admin panel. */
 export const LEAD_TYPES: Record<LeadType, { label: string; short: string; form: string; icon: LucideIcon; emailSubject: string }> = {
@@ -17,6 +17,14 @@ export const LEAD_TYPES: Record<LeadType, { label: string; short: string; form: 
     form: "business plan form",
     icon: FileText,
     emailSubject: "Your business plan",
+  },
+  // The Meta ads landing page, /free-consult.
+  "free-consult": {
+    label: "Meta ad: free consult",
+    short: "Meta ad",
+    form: "Meta ads landing page",
+    icon: Megaphone,
+    emailSubject: "Your free consult",
   },
 }
 

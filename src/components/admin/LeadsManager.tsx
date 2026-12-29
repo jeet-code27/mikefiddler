@@ -18,6 +18,7 @@ export type Lead = {
   status: "new" | "contacted" | "closed"
   notes: string
   mail: { customer: boolean; admin: boolean } | null
+  bookedAt: string | null
   createdAt: string
 }
 
@@ -82,6 +83,7 @@ export function LeadsManager() {
 
   const tabs = [
     { v: "", label: "All" },
+    { v: "free-consult", label: "Meta ads" },
     { v: "friday-call", label: "Friday call" },
     { v: "business-plan", label: "Business plan" },
   ]
@@ -96,12 +98,12 @@ export function LeadsManager() {
       }
     >
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-        <div className="flex rounded-md border border-hairline bg-white p-1">
+        <div className="flex overflow-x-auto rounded-md border border-hairline bg-white p-1">
           {tabs.map((t) => (
             <button
               key={t.label}
               onClick={() => setParam({ type: t.v || null })}
-              className={cn("rounded px-4 py-1.5 text-sm font-semibold", type === t.v ? "bg-navy text-white" : "text-muted-foreground hover:text-navy")}
+              className={cn("whitespace-nowrap rounded px-3 py-1.5 text-sm font-semibold sm:px-4", type === t.v ? "bg-navy text-white" : "text-muted-foreground hover:text-navy")}
             >
               {t.label}
             </button>
@@ -167,6 +169,9 @@ export function LeadsManager() {
                       {React.createElement(leadType(l.type).icon, { className: "h-3.5 w-3.5 text-gold-dark" })}
                       {leadType(l.type).short}
                     </span>
+                    {l.type === "free-consult" && (
+                      <span className={cn("mt-0.5 block text-xs font-normal", l.bookedAt ? "text-[#2E6B45]" : "text-muted-foreground")}>{l.bookedAt ? "Call booked" : "Not booked yet"}</span>
+                    )}
                   </td>
                   <td className="max-w-xs truncate px-5 py-3.5 font-normal text-muted-foreground">{l.phone || "–"}</td>
                   <td className="px-5 py-3.5">

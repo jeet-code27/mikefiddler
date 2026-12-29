@@ -4,11 +4,19 @@ import { clientKey, rateLimit } from "@/lib/server/rate-limit"
 import { sendLeadEmails, type LeadType } from "@/lib/server/mailer"
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-const TYPES = new Set<LeadType>(["business-plan", "friday-call"])
+const TYPES = new Set<LeadType>(["business-plan", "friday-call", "free-consult"])
+
+// Ad tags kept on landing page leads, with the names shown in the admin panel.
+const UTM_LABELS: [string, string][] = [
+  ["utm_source", "Ad source"],
+  ["utm_campaign", "Campaign"],
+  ["utm_content", "Ad"],
+  ["utm_term", "Ad term"],
+]
 
 const str = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "")
 
-/** Public endpoint for the business plan and Friday call forms. Saves the lead, then emails the agent and Mike. */
+/** Public endpoint for the business plan, Friday call and ad landing page forms. Saves the lead, then emails the agent and Mike. */
 export async function POST(req: Request) {
   if (!hasDatabase()) {
     return Response.json({ error: "The form isn't connected yet. Please email mike@mikefiddler.com." }, { status: 503 })
@@ -34,11 +42,22 @@ export async function POST(req: Request) {
     return Response.json({ error: "First name and a valid email are required" }, { status: 400 })
   }
 
+  if (type === "free-consult" && phone.replace(/\D/g, "").length < 7) {
+    return Response.json({ error: "Please enter a mobile number Mike can reach you on." }, { status: 400 })
+  }
+
   if (!(await rateLimit("lead", clientKey(req), 6, 15 * 60))) {
     return Response.json({ error: "Too many sign-ups in a short time. Please try again later." }, { status: 429 })
   }
 
   const name = [firstName, lastName].filter(Boolean).join(" ")
+  const utm = (typeof body.utm === "object" && body.utm ? body.utm : {}) as Record<string, unknown>
+  const details =
+    type === "free-consult"
+      ? UTM_LABELS.map(([key, label]): [string, string] => [label, str(utm[key], 150)]).filter(([, value]) => value)
+      : []
+  // Lets the landing page report the finished Calendly booking for this lead only.
+  const bookingToken = type === "free-consult" ? crypto.randomUUID() : undefined
   const db = await getDb()
   const now = new Date()
   const { insertedId } = await db.collection("leads").insertOne({
@@ -46,7 +65,8 @@ export async function POST(req: Request) {
     name,
     email,
     phone,
-    details: [],
+    details,
+    ...(bookingToken ? { bookingToken, bookedAt: null } : {}),
     status: "new",
     notes: "",
     source: str(req.headers.get("referer"), 300),
@@ -57,9 +77,9 @@ export async function POST(req: Request) {
 
   // Send the emails after responding, so the visitor isn't kept waiting on SMTP.
   after(async () => {
-    const mail = await sendLeadEmails({ id: insertedId.toHexString(), type, name, email, phone, fields: [] })
+    const mail = await sendLeadEmails({ id: insertedId.toHexString(), type, name, email, phone, fields: details })
     await db.collection("leads").updateOne({ _id: insertedId }, { $set: { mail } })
   })
 
-  return Response.json({ ok: true })
+  return Response.json({ ok: true, bookingToken })
 }

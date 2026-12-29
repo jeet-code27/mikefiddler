@@ -19,6 +19,7 @@ function toLead(d: Document) {
     status: d.status,
     notes: d.notes ?? "",
     mail: d.mail ?? null,
+    bookedAt: d.bookedAt ?? null,
     source: d.source ?? "",
     history: (d.history ?? []).map((h: Document) => ({ ...h, at: new Date(h.at).toISOString() })),
     createdAt: d.createdAt,

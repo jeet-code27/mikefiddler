@@ -2,13 +2,13 @@
 
 import * as React from "react"
 import Link from "next/link"
-import { ArrowRight, CalendarDays, FileText, Inbox, PenSquare, Video } from "lucide-react"
+import { ArrowRight, CalendarDays, FileText, Inbox, Megaphone, PenSquare, Video } from "lucide-react"
 import { AdminShell, Card, StatusPill } from "./AdminShell"
 import { adminFetch, fmtDate } from "./api"
 import type { Lead } from "./LeadsManager"
 import { leadType } from "./lead-types"
 
-type Stats = { total: number; new: number; friday: number; plan: number; last7: number }
+type Stats = { total: number; new: number; friday: number; plan: number; ads: number; last7: number }
 type PostRow = { id: string; title: string; status: string; updatedAt: string | null }
 
 export function Dashboard() {
@@ -25,8 +25,9 @@ export function Dashboard() {
   const cards = [
     { label: "New leads", value: s?.new, icon: Inbox, href: "/admin/leads?status=new", accent: true },
     { label: "Last 7 days", value: s?.last7, icon: CalendarDays, href: "/admin/leads" },
-    { label: "Friday call sign-ups", value: s?.friday, icon: Video, href: "/admin/leads?type=friday-call" },
-    { label: "Business plan requests", value: s?.plan, icon: FileText, href: "/admin/leads?type=business-plan" },
+    { label: "Meta ads", value: s?.ads, icon: Megaphone, href: "/admin/leads?type=free-consult" },
+    { label: "Friday call", value: s?.friday, icon: Video, href: "/admin/leads?type=friday-call" },
+    { label: "Business plan", value: s?.plan, icon: FileText, href: "/admin/leads?type=business-plan" },
   ]
 
   return (
@@ -40,13 +41,13 @@ export function Dashboard() {
     >
       {error && <Card className="mb-6 border-[#E8C4C0] bg-[#FDF2F1] p-4 text-sm text-[#B3261E]">{error}</Card>}
 
-      <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-4 xl:grid-cols-5">
         {cards.map(({ label, value, icon: Icon, href, accent }) => (
-          <Link key={label} href={href} className="group">
+          <Link key={label} href={href} className={accent ? "group col-span-2 xl:col-span-1" : "group"}>
             <Card className={accent ? "border-navy bg-navy p-5 text-white" : "p-5 transition-colors group-hover:border-gold"}>
               <div className="flex items-center justify-between">
-                <p className={accent ? "text-xs font-semibold uppercase tracking-[0.2em] text-gold-light" : "text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground"}>{label}</p>
-                <Icon className={accent ? "h-4 w-4 text-gold-light" : "h-4 w-4 text-gold-dark"} aria-hidden />
+                <p className={accent ? "text-xs font-semibold uppercase tracking-wider text-gold-light" : "text-xs font-semibold uppercase tracking-wider text-muted-foreground"}>{label}</p>
+                <Icon className={accent ? "h-4 w-4 shrink-0 text-gold-light" : "h-4 w-4 shrink-0 text-gold-dark"} aria-hidden />
               </div>
               <p className="mt-4 font-display text-5xl">{value ?? "–"}</p>
             </Card>
@@ -65,7 +66,7 @@ export function Dashboard() {
           {!leads ? (
             <p className="px-5 py-10 text-center text-sm text-muted-foreground">{error ? "Couldn't load leads." : "Loading..."}</p>
           ) : leads.items.length === 0 ? (
-            <p className="px-5 py-10 text-center text-sm text-muted-foreground">No leads yet. Friday call sign-ups and business plan requests from the website will show up here.</p>
+            <p className="px-5 py-10 text-center text-sm text-muted-foreground">No leads yet. Meta ad leads, Friday call sign-ups and business plan requests will show up here.</p>
           ) : (
             <ul className="divide-y divide-hairline">
               {leads.items.slice(0, 6).map((l) => (

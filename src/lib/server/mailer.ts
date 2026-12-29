@@ -60,11 +60,13 @@ function rows(fields: [string, unknown][]) {
     .join("")}</table>`
 }
 
-export type LeadType = "friday-call" | "business-plan"
+export type LeadType = "friday-call" | "business-plan" | "free-consult"
 
+/** Written to follow "New ", so only names keep their capital. */
 export const LEAD_LABEL: Record<LeadType, string> = {
   "friday-call": "Friday call sign-up",
-  "business-plan": "Business plan request",
+  "business-plan": "business plan request",
+  "free-consult": "Meta ad lead (free consult)",
 }
 
 export type LeadForMail = {
@@ -91,6 +93,18 @@ function customerMail(lead: LeadForMail) {
       ),
     }
   }
+  if (lead.type === "free-consult") {
+    return {
+      subject: "Your free consult with Mike Fiddler",
+      html: layout(
+        `Thanks, ${first}.`,
+        `<p style="font-size:15px;line-height:1.7">Thanks for asking for a free 30-minute consult. If you've already picked a time, you're all set, and the details are in a separate email from Calendly.</p>
+<p style="font-size:15px;line-height:1.7">If you haven't picked one yet, choose the time that suits you here:</p>
+<p style="margin:22px 0"><a href="${esc(site.consultUrl)}" style="display:inline-block;background:${C.gold};color:#0b1b2b;padding:13px 24px;text-decoration:none;font-size:14px;font-weight:bold">Pick a time</a></p>
+<p style="font-size:15px;line-height:1.7">Before the call, have your numbers from the last 12 months and your goal for the year ready. Questions? Call me at <a href="${esc(site.phoneHref)}" style="color:${C.teal}">${esc(site.phone)}</a>.</p>${sign}`
+      ),
+    }
+  }
   const pdf = process.env.PLAN_PDF_URL
   return {
     subject: "Your business plan | Mike Fiddler",
@@ -109,7 +123,7 @@ function customerMail(lead: LeadForMail) {
 
 /** Notification to Mike with every detail and a link to the admin panel. */
 function adminMail(lead: LeadForMail) {
-  const label = `New ${LEAD_LABEL[lead.type].toLowerCase()}`
+  const label = `New ${LEAD_LABEL[lead.type]}`
   return {
     subject: `${label}: ${lead.name}`,
     html: layout(

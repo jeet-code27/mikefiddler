@@ -2,6 +2,7 @@ import type { Filter, Document } from "mongodb"
 import { requireAdmin } from "@/lib/server/auth"
 import { getDb } from "@/lib/server/db"
 
+const TYPES = ["friday-call", "business-plan", "free-consult"]
 const STATUSES = ["new", "contacted", "closed"]
 const escapeRegex = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
 
@@ -10,7 +11,7 @@ function buildFilter(url: URL) {
   const type = url.searchParams.get("type")
   const status = url.searchParams.get("status")
   const q = url.searchParams.get("q")?.trim().slice(0, 100)
-  if (type === "friday-call" || type === "business-plan") filter.type = type
+  if (type && TYPES.includes(type)) filter.type = type
   if (status && STATUSES.includes(status)) filter.status = status
   if (q) {
     const re = { $regex: escapeRegex(q), $options: "i" }
@@ -29,6 +30,7 @@ const toLead = (d: Document) => ({
   status: d.status,
   notes: d.notes ?? "",
   mail: d.mail ?? null,
+  bookedAt: d.bookedAt ?? null,
   createdAt: d.createdAt,
 })
 
@@ -52,7 +54,8 @@ export async function GET(req: Request) {
     }
     const lines = [["Date", "Type", "Status", "Name", "Email", "Phone", "Details", "Notes"].map(cell).join(",")]
     for (const d of docs) {
-      const details = (d.details ?? []).map(([k, v]: [string, string]) => `${k}: ${v}`).join(" | ")
+      const booking = d.type === "free-consult" ? [["Booking", d.bookedAt ? "Booked" : "Not booked"]] : []
+      const details = [...booking, ...(d.details ?? [])].map(([k, v]) => `${k}: ${v}`).join(" | ")
       lines.push([new Date(d.createdAt).toISOString(), d.type, d.status, d.name, d.email, d.phone, details, d.notes].map(cell).join(","))
     }
     return new Response(lines.join("\r\n"), {
@@ -71,12 +74,13 @@ export async function GET(req: Request) {
     col.aggregate<{ _id: { type: string; status: string }; n: number }>([{ $group: { _id: { type: "$type", status: "$status" }, n: { $sum: 1 } } }]).toArray(),
   ])
 
-  const stats = { total: 0, new: 0, friday: 0, plan: 0, last7: 0 }
+  const stats = { total: 0, new: 0, friday: 0, plan: 0, ads: 0, last7: 0 }
   for (const c of counts) {
     stats.total += c.n
     if (c._id.status === "new") stats.new += c.n
     if (c._id.type === "friday-call") stats.friday += c.n
     if (c._id.type === "business-plan") stats.plan += c.n
+    if (c._id.type === "free-consult") stats.ads += c.n
   }
   stats.last7 = await col.countDocuments({ createdAt: { $gte: new Date(Date.now() - 7 * 864e5) } })
 

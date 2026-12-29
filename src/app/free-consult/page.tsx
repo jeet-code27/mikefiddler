@@ -9,7 +9,7 @@ import { nightGlow } from "@/components/site";
 import { lindsey, site, videos } from "@/content/home";
 
 /*
- * Landing page for Meta ads. One goal: book the free consult.
+ * Landing page for Meta ads. One goal: book the free consult. The form saves a "free-consult" lead first.
  * On purpose there is no menu, no footer links and no popup, and nothing links to the rest of the site.
  * Only the legal links leave (new tab), because Meta expects a privacy policy on ad pages.
  * It is noindex and out of the sitemap, so it never competes with the home page in Google.
@@ -39,7 +39,7 @@ const stats = [
 ];
 
 const steps = [
-  ["Pick a time that suits you", "It takes under a minute."],
+  ["Pick a time that suits you", "Leave your details and choose a slot."],
   ["Mike reviews your last 12 months", "He'll also ask about your goal for 2027."],
   ["You leave with your first steps", "And an honest answer on whether coaching fits."],
 ];
