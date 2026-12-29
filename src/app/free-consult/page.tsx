@@ -44,39 +44,46 @@ const steps = [
   ["You leave with your first steps", "And an honest answer on whether coaching fits."],
 ];
 
+// Copy from Mike's "Landing Page Changes" doc (Dec 2026).
 const benefits = [
   {
-    title: "Leads you don't pay for",
-    body: "Listings from your sphere, referrals, FSBOs and expired listings, with scripts and a daily plan instead of paid lead portals.",
+    title: "Generate your own leads",
+    body: "Build referral networks, reconnect with past clients and prospect FSBOs.",
   },
   {
-    title: "A 15-minute listing presentation",
-    body: "A tight, practised presentation and language that shows you're worth a full commission, so appointments become signed listings.",
+    title: "Win more listings",
+    body: "Master a 15-minute listing presentation and communicate your value.",
   },
   {
-    title: "Discipline, not motivation",
-    body: "Your one-page business plan, Mike's accountability tracker and a weekly check-in that keeps you booking appointments.",
+    title: "Build accountability",
+    body: "Create a personal business plan and develop consistent daily habits.",
   },
 ];
 
 const results = [
   { figure: "19 to 92 closings", detail: "in two years", name: "Frank Mellace", org: "Century 21 Rauh & Johns" },
   { figure: "4x business growth", detail: "with Mike's coaching", name: "Chris Valianti", org: "RE/MAX Preferred, NJ" },
+  { figure: "$15M closed", detail: "volume in 2014", name: "Nick Christopher", org: "Century 21 Rauh & Johns, NJ" },
+  {
+    figure: "$30K to nearly $300K",
+    detail: "About $30K annual income reported in 2020, nearly $300K projected for the year of her testimonial",
+    name: lindsey.name,
+    org: lindsey.org,
+  },
+];
+
+const mikeStats = [
+  ["Top 10", "of 2,000+ agents"],
+  ["86+", "free training videos"],
 ];
 
 const faqs = [
-  {
-    q: "Is the consult really free?",
-    a: "Yes. It's 30 minutes one-on-one with Mike on Zoom, with no card required and no obligation. He'll look at your last 12 months and your goal, then tell you your first steps and whether coaching makes sense for you.",
-  },
-  {
-    q: "I'm in New Jersey. Do I need to be in Connecticut?",
-    a: "No. All coaching runs on Zoom, and Mike coaches agents in several states, from New Jersey to Washington.",
-  },
-  {
-    q: "How much does coaching cost?",
-    a: "Group coaching is $149 a month, one-on-one is $479 a month, and Experience the Difference is $749 for all 9 sessions, or 3 monthly payments of $275. There are no surprises after the call.",
-  },
+  { q: "Is the consultation really free?", a: "Yes, a 30-minute one-on-one Zoom call with no obligation." },
+  { q: "What happens during the consultation?", a: "Mike reviews your business, goals and next steps." },
+  { q: "Can I get listings without buying leads?", a: "Mike teaches referral, relationship and prospecting strategies." },
+  { q: "Do I need to be in Connecticut?", a: "No. Coaching is available online via Zoom." },
+  { q: "Can new and experienced agents join?", a: "Yes. Coaching options are available for both." },
+  { q: "How much does Mike's coaching cost?", a: "Group: $149/month. One-on-one: $479/month." },
 ];
 
 function Hero() {
@@ -99,8 +106,8 @@ function Hero() {
               Win more listings <span className="text-gold">without paying</span> for leads.
             </h1>
             <p className="enter mt-6 max-w-xl text-lg leading-relaxed text-mist" style={d(180)}>
-              For <strong className="font-semibold text-white">New Jersey real estate agents</strong> done renting their pipeline
-              from lead portals. Mike will map your first steps to listings from FSBOs, expireds, referrals and your sphere.
+              <strong className="font-semibold text-white">New Jersey real estate agents</strong>, are you done renting pipeline from
+              lead portals? Mike will map your first steps to listings from FSBOs, referrals and peer networks.
             </p>
             <div className="enter mt-8" style={d(260)}>
               <BookLink className="w-full text-lg sm:w-auto sm:px-9">Book my free 30-min consult</BookLink>
@@ -120,34 +127,77 @@ function Hero() {
           </div>
 
           <div className="enter lg:col-span-5" style={d(200)}>
-            <div className="mx-auto max-w-[480px] rounded-[2.5rem] bg-white p-3 text-ink shadow-[0_30px_60px_-20px_rgb(0_0_0/0.55)] lg:mr-0">
-              <div className="relative aspect-[16/11] overflow-hidden rounded-[2rem] bg-teal">
-                <Image
-                  src="/images/mike-portrait.webp"
-                  alt="Mike Fiddler, real estate coach"
-                  fill
-                  sizes="(min-width: 1024px) 456px, 100vw"
-                  className="object-cover object-[50%_12%]"
-                />
-              </div>
-              <div className="px-4 pb-5 pt-6 sm:px-5">
-                <h2 className="display text-3xl">What happens on the call</h2>
-                <ol className="mt-5 space-y-4">
-                  {steps.map(([title, body], i) => (
-                    <li key={title} className="flex gap-4">
-                      <span className="display flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-night text-sm text-gold" aria-hidden="true">
-                        {i + 1}
-                      </span>
-                      <p className="leading-snug text-slate">
-                        <strong className="block font-semibold text-ink">{title}</strong>
-                        {body}
-                      </p>
-                    </li>
-                  ))}
-                </ol>
-              </div>
+            <div className="relative mx-auto aspect-[16/11] max-w-[480px] overflow-hidden rounded-[2.5rem] bg-teal shadow-[0_30px_60px_-20px_rgb(0_0_0/0.55)] lg:mr-0 lg:aspect-[4/5]">
+              <Image
+                src="/images/mike-portrait.webp"
+                alt="Mike Fiddler, real estate coach"
+                fill
+                sizes="(min-width: 1024px) 480px, 100vw"
+                className="object-cover object-[50%_12%]"
+              />
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** Lindsey's video first, then the steps: on phones they stack in that order. */
+function VideoAndCall() {
+  return (
+    <section aria-labelledby="call-h" className="pt-16 lg:pt-24">
+      <div className="wrap grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
+        <figure className="mx-auto w-full max-w-[320px] lg:col-span-5">
+          <HeroVideo vertical {...videos.lindsey} sizes="320px" className="shadow-[var(--shadow-lift)]" />
+          <figcaption className="mt-4 text-center text-sm text-slate">
+            <span className="block text-base font-semibold text-ink">{lindsey.name}</span>
+            {lindsey.org}
+          </figcaption>
+        </figure>
+        <div className="lg:col-span-7">
+          <h2 id="call-h" className="display text-[2.4rem] sm:text-6xl">
+            What happens on the call
+          </h2>
+          <ol className="mt-8 space-y-6">
+            {steps.map(([title, body], i) => (
+              <li key={title} className="flex gap-5">
+                <span className="display flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-night text-lg text-gold" aria-hidden="true">
+                  {i + 1}
+                </span>
+                <p className="text-lg leading-snug text-slate">
+                  <strong className="block text-xl font-semibold text-ink">{title}</strong>
+                  {body}
+                </p>
+              </li>
+            ))}
+          </ol>
+          {/* Phones have the button bar at the bottom here, so this one is for larger screens. */}
+          <div className="mt-10 hidden lg:block">
+            <BookLink>Book my free 30-min consult</BookLink>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function WhoIsMike() {
+  return (
+    <section aria-labelledby="who-h" className="pt-16 lg:pt-24">
+      <div className="wrap grid items-center gap-8 lg:grid-cols-12 lg:gap-14">
+        <div className="lg:col-span-7">
+          <h2 id="who-h" className="display text-[2.4rem] sm:text-6xl">
+            Who is Mike Fiddler?
+          </h2>
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-slate">
+            Mike Fiddler is a real estate coach and former top-producing agent. After changing his approach to real estate, he
+            ranked among the top 10 of more than 2,000 agents the following year. He now helps agents build their own leads, win
+            listings and grow their business.
+          </p>
+        </div>
+        <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] bg-teal-tint lg:col-span-5">
+          <Image src="/images/mike-office.webp" alt="Mike Fiddler smiling on a video call" fill sizes="(min-width: 1024px) 480px, 100vw" className="scale-105 object-cover object-[72%_50%]" />
         </div>
       </div>
     </section>
@@ -158,8 +208,8 @@ function Benefits() {
   return (
     <section aria-labelledby="benefits-h" className="pt-16 lg:pt-24">
       <div className="wrap">
-        <h2 id="benefits-h" className="display max-w-3xl text-[2.4rem] sm:text-6xl">
-          Three things Mike&apos;s agents get better at
+        <h2 id="benefits-h" className="display max-w-4xl text-[2.4rem] sm:text-6xl">
+          What does Mike do as a real estate coach?
         </h2>
         <ul className="mt-8 grid gap-4 lg:mt-12 lg:grid-cols-3">
           {benefits.map((b) => (
@@ -178,37 +228,33 @@ function Results() {
   return (
     <section aria-labelledby="results-h" className="pt-16 lg:pt-24">
       <div className="wrap">
-        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
-          <div className="lg:col-span-8">
-            <h2 id="results-h" className="display text-[2.4rem] sm:text-6xl">
-              Ask the agents who did the work
-            </h2>
-            <ul className="mt-8 grid gap-4 sm:grid-cols-2">
-              {results.map((r) => (
-                <li key={r.name} className="rounded-[2rem] bg-night p-7 text-mist">
-                  <p>
-                    <span className="display block text-4xl text-gold">{r.figure}</span>
-                    <span className="mt-2 block">{r.detail}</span>
-                  </p>
-                  <p className="mt-6 text-sm">
-                    <span className="block text-base font-semibold text-white">{r.name}</span>
-                    {r.org}
-                  </p>
-                </li>
-              ))}
-            </ul>
-            {/* Phones have the button bar at the bottom here, so this one is for larger screens. */}
-            <div className="mt-8 hidden lg:block">
-              <BookLink>Book my free 30-min consult</BookLink>
-            </div>
-          </div>
-          <figure className="mx-auto w-full max-w-[300px] lg:col-span-4 lg:mr-0">
-            <HeroVideo vertical {...videos.lindsey} sizes="300px" className="shadow-[var(--shadow-lift)]" />
-            <figcaption className="mt-4 text-center text-sm text-slate">
-              <span className="block text-base font-semibold text-ink">{lindsey.name}</span>
-              {lindsey.org}
-            </figcaption>
-          </figure>
+        <h2 id="results-h" className="display text-[2.4rem] sm:text-6xl">
+          Ask the agents who did the work
+        </h2>
+        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:mt-12">
+          {results.map((r) => (
+            <li key={r.name} className="flex flex-col justify-between rounded-[2rem] bg-night p-7 text-mist">
+              <p>
+                <span className="display block text-4xl text-gold">{r.figure}</span>
+                <span className="mt-2 block">{r.detail}</span>
+              </p>
+              <p className="mt-6 text-sm">
+                <span className="block text-base font-semibold text-white">{r.name}</span>
+                {r.org}
+              </p>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-4 flex flex-col gap-5 rounded-[2rem] bg-white p-7 shadow-[var(--shadow-soft)] sm:flex-row sm:items-center sm:gap-12">
+          <p className="text-xl font-bold">Mike Fiddler</p>
+          <ul className="flex flex-wrap gap-x-12 gap-y-4">
+            {mikeStats.map(([n, l]) => (
+              <li key={l}>
+                <span className="display block text-4xl text-teal-deep">{n}</span>
+                <span className="mt-1 block text-slate">{l}</span>
+              </li>
+            ))}
+          </ul>
         </div>
         <Disclaimer className="mt-8 text-slate" />
       </div>
@@ -273,6 +319,8 @@ export default function FreeConsult() {
       <style>{`[data-site-chrome]{display:none!important}html{scroll-padding-top:0}`}</style>
       <main id="main">
         <Hero />
+        <VideoAndCall />
+        <WhoIsMike />
         <Benefits />
         <Results />
         <Faq />
