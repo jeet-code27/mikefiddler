@@ -148,6 +148,15 @@ const socials = [
       </svg>
     ),
   },
+  {
+    label: "YouTube",
+    href: "https://www.youtube.com/@mikefiddler7608",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5" aria-hidden="true">
+        <path d="M23 12s0-3.6-.46-5.3a2.8 2.8 0 0 0-1.95-1.97C18.88 4.25 12 4.25 12 4.25s-6.88 0-8.59.48A2.8 2.8 0 0 0 1.46 6.7C1 8.4 1 12 1 12s0 3.6.46 5.3a2.8 2.8 0 0 0 1.95 1.97c1.71.48 8.59.48 8.59.48s6.88 0 8.59-.48a2.8 2.8 0 0 0 1.95-1.97C23 15.6 23 12 23 12zM9.75 15.4V8.6l5.9 3.4-5.9 3.4z" />
+      </svg>
+    ),
+  },
 ];
 
 export function Footer() {
